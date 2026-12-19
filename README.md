@@ -1,27 +1,51 @@
-# BI_BDIA2 — Projet BI & IA : Piloter une place de marché en ligne (Olist)
+# BI_BDIA2 — Piloter une Place de Marché en Ligne (Olist)
 
-> **ENSA Tétouan — Sciences des Données, Big Data & IA (A.U. 2026–2027)**  
-> Équipe de **4 membres** | PostgreSQL • Power BI Desktop • Python (`scikit-learn`)
-
----
-
-## Page Interactive de Répartition de l'Équipe
-
-Ouvrez [`docs/repartition_equipe.html`](docs/repartition_equipe.html) directement dans votre navigateur pour consulter :
-- La répartition complète des tâches et **tests de validation** des 4 membres (avec checklists cochables sauvegardées).
-- Les commandes GitHub prêtes à copier-coller.
-- Le planning sur 4 semaines et la checklist des livrables finaux.
+> **École Nationale des Sciences Appliquées de Tétouan (ENSA Tétouan)**  
+> **Filière :** Sciences des Données, Big Data & IA — A.U. 2026–2027  
+> **Stack :** PostgreSQL • SQL • Power BI Desktop • Python (`scikit-learn`)
 
 ---
 
-## Répartition de l'Équipe (4 Membres)
+## Contexte du Projet
 
-| Membre | Rôle | Branche Git | Dossiers / Fichiers principaux |
-| :--- | :--- | :--- | :--- |
-| **Membre 1** | Architecte Data Warehouse & Qualité | `feature/m1-dw-design` | `01_conception/`, `02_sql/creation.sql`, `02_sql/audit_qualite.sql`, `05_rapport_soutenance/` |
-| **Membre 2** | Data Engineer (Nettoyage & ETL) | `feature/m2-etl-cleaning` | `02_sql/etl.sql`, chargement `data/raw/` → `src` → `staging` → `dw`, réconciliation |
-| **Membre 3** | Data Analyst & Développeur BI | `feature/m3-sql-dashboard` | `02_sql/analyse.sql`, `03_dashboard/` (Power BI Desktop + captures) |
-| **Membre 4** | Data Scientist (Défi IA & Scoring) | `feature/m4-ml-scoring` | `04_ml_defi/` (Notebook Jupyter + `write_scores_to_dw.py` → `dw.score_mecontentement`) |
+**Olist** est une place de marché brésilienne mettant en relation des milliers de petits vendeurs, des clients et des transporteurs. À partir du jeu de données réel et anonymisé **Brazilian E-Commerce Public Dataset by Olist** (~100 000 commandes passées entre 2016 et 2018 réparties sur 8 fichiers CSV), ce projet met en place une chaîne décisionnelle complète (**Business Intelligence**) couplée à un module d'**Intelligence Artificielle**.
+
+### Objectifs Métier
+Répondre aux quatre axes stratégiques de la direction :
+1. **Ventes :** Évolution du chiffre d'affaires et du panier moyen par mois, par catégorie et par région.
+2. **Livraison :** Respect des délais de livraison et identification des États les plus mal servis.
+3. **Satisfaction :** Impact des retards de livraison sur les notes attribuées par les clients.
+4. **Vendeurs :** Classement des vendeurs par performance et détection des vendeurs à problème.
+
+### Défi IA (Boucle BI ↔ IA)
+Passer du constat à l'anticipation : prédire, **dès la livraison** (sans données post-avis), la probabilité qu'une commande reçoive une mauvaise note (`<= 2/5`), puis réintégrer les scores dans l'entrepôt (`dw.score_mecontentement`) pour alimenter une vue **« Clients à risque »** dans le tableau de bord.
+
+---
+
+## Architecture & Flux de Données
+
+```text
+Kaggle CSV (8 fichiers)
+        │
+        ▼
+┌──────────────────────────────┐
+│  PostgreSQL — Schéma src     │  Données brutes + contrôle qualité
+└──────────────┬───────────────┘
+               ▼
+┌──────────────────────────────┐
+│  PostgreSQL — Schéma staging │  Nettoyage, traduction PT→EN, dédoublonnage, table de rejets
+└──────────────┬───────────────┘
+               ▼
+┌──────────────────────────────┐
+│  PostgreSQL — Schéma dw      │  Schéma en étoile (fact_ventes + 6 dimensions)
+└───────┬──────────────┬───────┘
+        │              │
+        ▼              ▼
+  Analyse SQL &    Modèles ML (Python)
+  Power BI         Arbre de décision / Random Forest
+        ▲              │
+        └──────────────┘  dw.score_mecontentement (Page « Clients à risque »)
+```
 
 ---
 
@@ -29,63 +53,40 @@ Ouvrez [`docs/repartition_equipe.html`](docs/repartition_equipe.html) directemen
 
 ```text
 BI_BDIA2/
-├── .gitignore
-├── README.md
-├── docs/
-│   └── repartition_equipe.html         # Tableau de suivi interactif de l'équipe
-├── 01_conception/                      # [Membre 1] Schéma en étoile (draw.io) + justification
-├── 02_sql/                             # [Membres 1, 2, 3] Scripts SQL rejouables dans l'ordre
-│   ├── creation.sql                    # [Membre 1] Schémas src, staging, dw + tables
-│   ├── audit_qualite.sql               # [Membre 1] Contrôle qualité sur src
-│   ├── etl.sql                         # [Membre 2] Nettoyage, ETL, rejets & réconciliation
-│   └── analyse.sql                     # [Membre 3] Requêtes analytiques (4 axes métier)
-├── 03_dashboard/                       # [Membre 3] Fichier Power BI (.pbix) + captures
-│   └── screenshots/
-├── 04_ml_defi/                         # [Membre 4] Notebook ML + script réintégration DW
-│   ├── extract_ml_data.sql
-│   ├── write_scores_to_dw.py
-│   └── requirements.txt
-├── 05_rapport_soutenance/              # [Équipe] Rapport (8 pages max) + Slides (10 min)
-└── data/
-    └── raw/                            # Placer ici les 8 CSV Kaggle (ignorés par Git)
+├── 01_conception/            # Schéma en étoile (draw.io) et justification de la modélisation
+├── 02_sql/                   # Scripts SQL rejouables dans l'ordre sur une base neuve
+│   ├── creation.sql          # Création des schémas src, staging, dw et des tables
+│   ├── audit_qualite.sql     # Requêtes d'audit qualité des données brutes
+│   ├── etl.sql               # Transformation, chargement du DW, rejets et réconciliation
+│   └── analyse.sql           # Requêtes analytiques (Ventes, Livraison, Satisfaction, Vendeurs)
+├── 03_dashboard/             # Fichier Power BI (.pbix) et captures des pages
+├── 04_ml_defi/               # Extraction SQL, Notebook Jupyter ML et script de scoring vers dw
+├── 05_rapport_soutenance/    # Rapport final (8 pages max) et support de soutenance
+└── data/raw/                 # Emplacement local des 8 fichiers CSV Kaggle (non versionnés)
 ```
 
 ---
 
-## Démarrage Rapide (Chaque Membre)
+## Installation et Exécution
 
-### 1. Cloner le dépôt et créer sa branche
+### 1. Données sources
+Télécharger le dataset [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) sur Kaggle et placer les 8 fichiers `.csv` dans `data/raw/`.
+
+### 2. Base PostgreSQL (scripts rejouables dans l'ordre)
 ```bash
-git clone https://github.com/BaidaneAyoub/BI_BDIA2.git
-cd BI_BDIA2
-git checkout -b feature/mX-nom-tache
-```
-
-### 2. Télécharger les données Kaggle (localement)
-Téléchargez le dataset **Brazilian E-Commerce Public Dataset by Olist** sur Kaggle et placez les 8 fichiers `.csv` dans `data/raw/` (ce dossier est dans `.gitignore` pour ne pas surcharger GitHub).
-
-### 3. Rejouer les scripts SQL sur une base PostgreSQL neuve
-```bash
+createdb -U postgres olist_bi
 psql -U postgres -d olist_bi -f 02_sql/creation.sql
-# Charger les CSV dans le schéma src
+# Importer les 8 CSV dans le schéma src
 psql -U postgres -d olist_bi -f 02_sql/etl.sql
 psql -U postgres -d olist_bi -f 02_sql/analyse.sql
 ```
 
-### 4. Exécuter le pipeline ML (Défi IA)
+### 3. Pipeline Machine Learning (Défi IA)
 ```bash
 pip install -r 04_ml_defi/requirements.txt
 # Exécuter le notebook dans 04_ml_defi/
 python 04_ml_defi/write_scores_to_dw.py
 ```
 
----
-
-## Workflow GitHub & Ordre de Merge
-
-1. `main` contient uniquement les versions validées et testées.
-2. Chaque membre travaille sur sa branche `feature/mX-...` et ouvre une **Pull Request** vers `dev` (puis `dev` → `main`).
-3. **Ordre de synchronisation :**
-   - **M1** merge `creation.sql` → **M2** peut implémenter `etl.sql`.
-   - **M2** merge `etl.sql` (réconciliation = 0 écart) → **M3** et **M4** travaillent en parallèle.
-   - **M4** merge le scoring (`dw.score_mecontentement`) → **M3** ajoute la Page 3 « Clients à risque » au dashboard.
+### 4. Tableau de bord
+Ouvrir le fichier `.pbix` situé dans `03_dashboard/` avec **Power BI Desktop** et actualiser la connexion PostgreSQL vers le schéma `dw`.
