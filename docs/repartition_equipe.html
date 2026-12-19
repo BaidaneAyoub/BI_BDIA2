@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BI_BDIA2 — Répartition Projet BI &amp; IA Olist (4 Membres)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-elevated: #111827;
+      --card: #161f33;
+      --card-hover: #1c2740;
+      --border: #25324d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --m1: #38bdf8;
+      --m1-bg: rgba(56, 189, 248, 0.12);
+      --m2: #34d399;
+      --m2-bg: rgba(52, 211, 153, 0.12);
+      --m3: #fbbf24;
+      --m3-bg: rgba(251, 191, 36, 0.12);
+      --m4: #a78bfa;
+      --m4-bg: rgba(167, 139, 250, 0.12);
+      --danger: #f87171;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background: radial-gradient(circle at 15% 0%, #172554 0%, var(--bg) 45%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 20px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .badge.repo {
+      background: rgba(52, 211, 153, 0.14);
+      color: #6ee7b7;
+      border-color: rgba(52, 211, 153, 0.3);
+      text-decoration: none;
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .global-progress-box {
+      min-width: 250px;
+      background: rgba(11, 17, 32, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+
+    .progress-label strong {
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--m1), var(--m2), var(--m4));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Pipeline Banner */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pipe-step {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent, var(--m1));
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+    }
+
+    .pipe-step strong {
+      display: block;
+      color: var(--accent, var(--m1));
+      margin-bottom: 2px;
+    }
+
+    .pipe-step span {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--card-hover);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .pill:hover, .pill.active {
+      color: #fff;
+      border-color: #64748b;
+      background: #1e293b;
+    }
+
+    .reset-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      background: rgba(248, 113, 113, 0.1);
+      color: #fca5a5;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      background: rgba(248, 113, 113, 0.2);
+    }
+
+    /* Member Cards Grid */
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(540px, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .members-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .member-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .member-card.hidden {
+      display: none;
+    }
+
+    .member-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .member-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .member-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--accent-bg);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .member-name-input {
+      background: transparent;
+      border: 1px dashed transparent;
+      color: var(--text);
+      font-size: 1.2rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      width: 190px;
+    }
+
+    .member-name-input:hover, .member-name-input:focus {
+      border-color: var(--accent);
+      background: rgba(15, 23, 42, 0.6);
+      outline: none;
+    }
+
+    .member-role {
+      font-size: 0.92rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .member-pct {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-bg);
+      padding: 5px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.78rem;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .chip.branch {
+      color: #86efac;
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .section-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: rgba(11, 17, 32, 0.48);
+      border: 1px solid rgba(37, 50, 77, 0.7);
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.89rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .checklist li:hover {
+      background: rgba(30, 41, 59, 0.7);
+    }
+
+    .checklist input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checklist li.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .test-box {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .test-box .section-title {
+      color: #fcd34d;
+    }
+
+    /* GitHub & Planning Cards */
+    .panel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .info-card p, .info-card li {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    .code-block {
+      position: relative;
+      background: #090e1a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.83rem;
+      color: #e2e8f0;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: #334155;
+      color: #fff;
+    }
+
+    .timeline-week {
+      border-left: 3px solid var(--m1);
+      padding-left: 16px;
+      margin-bottom: 18px;
+    }
+
+    .timeline-week h3 {
+      font-size: 1rem;
+      color: var(--m1);
+      margin-bottom: 6px;
+    }
+
+    .timeline-week ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .sync-tag {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(251, 191, 36, 0.14);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <div>
+          <div class="badge-row">
+            <span class="badge">ENSA Tétouan • Sciences des Données, Big Data &amp; IA</span>
+            <a class="badge repo" href="https://github.com/BaidaneAyoub/BI_BDIA2" target="_blank" rel="noopener">
+              GitHub : BaidaneAyoub/BI_BDIA2
+            </a>
+          </div>
+          <h1>Projet BI &amp; IA — Place de Marché Olist (Équipe de 4)</h1>
+          <p class="subtitle">
+            Répartition complète des tâches, plan de tests, workflow GitHub et suivi d'avancement en temps réel.
+          </p>
+        </div>
+
+        <div class="global-progress-box">
+          <div class="progress-label">
+            <span>Avancement Global</span>
+            <strong id="globalPct">0%</strong>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="globalBar"></div>
+          </div>
+          <div class="hint" id="globalCount">0 / 0 tâches validées</div>
+        </div>
+      </div>
+
+      <div class="pipeline">
+        <div class="pipe-step" style="--accent: var(--m1)">
+          <strong>1. Membre 1 — Architecte DW</strong>
+          <span>Schéma étoile (draw.io), creation.sql, audit qualité, rapport</span>
+        </div>
+        <div class="pipe-step" style="--accent: var(--m2)">
+          <strong>2. Membre 2 — Data Engineer ETL</strong>
+          <span>Chargement CSV → src, nettoyage staging, etl.sql, rejets &amp; réconciliation</span>
+        </div>
+        <div class="pipe-step" style="--accent: var(--m3)">
+          <strong>3. Membre 3 — Data Analyst &amp; BI</strong>
+          <span>analyse.sql (4 axes), Dashboard Power BI (3 pages), 3 recommandations</span>
+        </div>
+        <div class="pipe-step" style="--accent: var(--m4)">
+          <strong>4. Membre 4 — Data Scientist IA</strong>
+          <span>Notebook ML (Arbre + Random Forest), write_scores_to_dw.py → Page 3</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="team">Répartition &amp; Tests (4 Membres)</button>
+      <button class="tab-btn" data-tab="github">Workflow GitHub (BI_BDIA2)</button>
+      <button class="tab-btn" data-tab="planning">Planning 4 Semaines</button>
+      <button class="tab-btn" data-tab="deliverables">Livrables Finaux</button>
+    </nav>
+
+    <!-- TAB 1: TEAM -->
+    <section id="tab-team" class="tab-panel active">
+      <div class="filter-bar">
+        <div class="filter-pills">
+          <button class="pill active" data-filter="all">Tous les membres</button>
+          <button class="pill" data-filter="m1">Membre 1 (DW)</button>
+          <button class="pill" data-filter="m2">Membre 2 (ETL)</button>
+          <button class="pill" data-filter="m3">Membre 3 (BI)</button>
+          <button class="pill" data-filter="m4">Membre 4 (IA)</button>
+        </div>
+        <button class="reset-btn" id="resetProgress">Réinitialiser les coches</button>
+      </div>
+
+      <p class="hint" style="margin-bottom: 14px;">
+        Astuce : cliquez sur le nom d'un membre (ex. « Membre 1 ») pour écrire votre vrai prénom — tout est sauvegardé automatiquement dans votre navigateur.
+      </p>
+
+      <div class="members-grid" id="membersGrid"></div>
+    </section>
+
+    <!-- TAB 2: GITHUB WORKFLOW -->
+    <section id="tab-github" class="tab-panel">
+      <div class="panel-grid">
+        <div class="info-card">
+          <h2>1. Configuration Initiale (Chaque Membre)</h2>
+          <p>Chaque membre clone le dépôt <strong>BI_BDIA2</strong> et travaille uniquement sur sa branche dédiée pour éviter les conflits.</p>
+          <div class="code-block"><button class="copy-btn">Copier</button>git clone https://github.com/BaidaneAyoub/BI_BDIA2.git
+cd BI_BDIA2
+git checkout -b feature/m1-dw-design   # M1
+# M2 : feature/m2-etl-cleaning
+# M3 : feature/m3-sql-dashboard
+# M4 : feature/m4-ml-scoring</div>
+          <p class="hint">Ne jamais push les 8 fichiers CSV Kaggle : <code>data/raw/*.csv</code> est déjà ignoré dans <code>.gitignore</code>.</p>
+        </div>
+
+        <div class="info-card">
+          <h2>2. Cycle Quotidien (Commit, Push &amp; Pull Request)</h2>
+          <p>Avant de coder chaque jour, récupérez la dernière version de <code>main</code>, puis envoyez votre travail via Pull Request.</p>
+          <div class="code-block"><button class="copy-btn">Copier</button>git pull origin main
+git add .
+git commit -m "feat(mX): description claire de la tache"
+git push -u origin feature/mX-nom-branche</div>
+          <p>Ensuite sur GitHub → ouvrir une <strong>Pull Request</strong> vers <code>main</code> et faire relire par au moins 1 autre membre.</p>
+        </div>
+
+        <div class="info-card">
+          <h2>3. Ordre de Merge (Zéro Blocage)</h2>
+          <ol style="padding-left: 18px; display: flex; flex-direction: column; gap: 8px; margin-top: 8px;">
+            <li><strong>M1</strong> merge <code>02_sql/creation.sql</code> + <code>01_conception/</code>.</li>
+            <li><strong>M2</strong> pull <code>main</code>, valide et merge <code>02_sql/etl.sql</code> (réconciliation = 0 écart).</li>
+            <li><strong>M3</strong> et <strong>M4</strong> pull <code>main</code> et travaillent <strong>en parallèle</strong> (<code>analyse.sql</code> + Power BI vs Notebook ML).</li>
+            <li><strong>M4</strong> merge <code>04_ml_defi/</code> et alimente <code>dw.score_mecontentement</code>.</li>
+            <li><strong>M3</strong> branche la Page 3 « Clients à risque » et merge le <code>.pbix</code> final.</li>
+          </ol>
+        </div>
+
+        <div class="info-card">
+          <h2>4. Test Bout-en-Bout avant Soutenance</h2>
+          <p>L'équipe doit prouver que les 3 scripts SQL sont rejouables dans l'ordre sur une base PostgreSQL neuve :</p>
+          <div class="code-block"><button class="copy-btn">Copier</button>createdb -U postgres olist_bi_test
+psql -U postgres -d olist_bi_test -f 02_sql/creation.sql
+# Charger les 8 CSV dans src
+psql -U postgres -d olist_bi_test -f 02_sql/etl.sql
+psql -U postgres -d olist_bi_test -f 02_sql/analyse.sql
+python 04_ml_defi/write_scores_to_dw.py</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PLANNING -->
+    <section id="tab-planning" class="tab-panel">
+      <div class="info-card">
+        <h2>Feuille de Route sur 4 Semaines</h2>
+        <div class="timeline-week" style="border-color: var(--m1)">
+          <h3 style="color: var(--m1)">Semaine 1 — Conception &amp; Mise en place</h3>
+          <ul>
+            <li><strong>M1 :</strong> Liste KPIs/axes, grain, schéma en étoile (draw.io), justification + <code>creation.sql</code>.</li>
+            <li><strong>M2 :</strong> Téléchargement des 8 CSV Kaggle, script d'import dans <code>src</code>, repérage des anomalies.</li>
+            <li><strong>M3 :</strong> Préparation des maquettes Power BI (wireframes Pages 1 &amp; 2) et prototypes SQL.</li>
+            <li><strong>M4 :</strong> Étude des features ML disponibles dès la livraison (anti-leakage) + setup environnement Python.</li>
+          </ul>
+          <span class="sync-tag">Sync Point 1 : M1 merge creation.sql → M2 lance l'ETL</span>
+        </div>
+
+        <div class="timeline-week" style="border-color: var(--m2)">
+          <h3 style="color: var(--m2)">Semaine 2 — Qualité, ETL &amp; Réconciliation</h3>
+          <ul>
+            <li><strong>M1 :</strong> Exécution de <code>audit_qualite.sql</code> et rédaction du tableau <em>défaut / nombre / règle</em>.</li>
+            <li><strong>M2 :</strong> Finalisation de <code>etl.sql</code> (nettoyage, traduction EN, surrogate keys, rejets, preuves de réconciliation).</li>
+            <li><strong>M3 &amp; M4 :</strong> Premiers tests de connexion PostgreSQL (Power BI &amp; SQLAlchemy) sur le schéma <code>dw</code>.</li>
+          </ul>
+          <span class="sync-tag">Sync Point 2 : M2 merge etl.sql (0 écart CA &amp; lignes) → M3 &amp; M4 démarrent à 100%</span>
+        </div>
+
+        <div class="timeline-week" style="border-color: var(--m3)">
+          <h3 style="color: var(--m3)">Semaine 3 — Analyses SQL, Dashboard &amp; Modèles IA</h3>
+          <ul>
+            <li><strong>M3 :</strong> Finalisation de <code>analyse.sql</code> (LAG, ROLLUP, RANK) + 2 phrases d'interprétation par question + Pages 1 &amp; 2 Power BI.</li>
+            <li><strong>M4 :</strong> Extraction SQL depuis <code>dw</code>, EDA, split temporel, Arbre de décision &amp; Random Forest, évaluation &amp; explicabilité.</li>
+            <li><strong>M1 &amp; M2 :</strong> Rédaction de leurs sections du rapport et relecture des PRs de M3 et M4.</li>
+          </ul>
+          <span class="sync-tag">Sync Point 3 : M4 alimente dw.score_mecontentement → M3 crée la Page 3 « Clients à risque »</span>
+        </div>
+
+        <div class="timeline-week" style="border-color: var(--m4)">
+          <h3 style="color: var(--m4)">Semaine 4 — Intégration Finale, Tests &amp; Soutenance</h3>
+          <ul>
+            <li><strong>M3 + M4 :</strong> Intégration Page 3 « Clients à risque » + captures haute résolution du Dashboard.</li>
+            <li><strong>Toute l'équipe :</strong> Rejeu complet des scripts SQL sur base neuve + 3 recommandations chiffrées.</li>
+            <li><strong>M1 (Lead) + Équipe :</strong> Assemblage final du rapport (8 pages max), slides et répétition soutenance (10 min).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DELIVERABLES -->
+    <section id="tab-deliverables" class="tab-panel">
+      <div class="info-card">
+        <h2>Checklist des Livrables Finaux (Section 5 de l'Énoncé)</h2>
+        <p style="margin-bottom: 14px;">Vérifiez chaque livrable avant le rendu final sur GitHub et la soutenance :</p>
+        <ul class="checklist" id="deliverablesList"></ul>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const MEMBERS = [
+      {
+        id: 'm1',
+        tag: 'M1',
+        defaultName: 'Membre 1',
+        role: 'Architecte Data Warehouse & Qualité',
+        accent: 'var(--m1)',
+        accentBg: 'var(--m1-bg)',
+        branch: 'feature/m1-dw-design',
+        files: ['01_conception/schema_etoile.drawio', '02_sql/creation.sql', '02_sql/audit_qualite.sql', '05_rapport_soutenance/'],
+        tasks: [
+          'Lister les indicateurs (KPIs) et axes d\'analyse pour les 4 questions métier',
+          'Choisir le grain de fact_ventes (article vs commande) et rédiger la phrase de grain',
+          'Dessiner le schéma en étoile dans draw.io (fact_ventes + 6 dimensions dont dim_date role-playing)',
+          'Classer chaque mesure (additive, semi-additive, non-additive) + demi-page de justification',
+          'Écrire 02_sql/creation.sql (schémas src, staging, dw, table rejets, dw.score_mecontentement)',
+          'Écrire 02_sql/audit_qualite.sql et remplir le tableau défaut / nombre / règle de traitement',
+          'Coordonner l\'assemblage du rapport (8 pages max) et du support de soutenance (10 min)'
+        ],
+        tests: [
+          'Tester creation.sql sur une base PostgreSQL neuve → 0 erreur SQL',
+          'Vérifier toutes les clés primaires (PK), clés étrangères (FK) et contraintes CHECK',
+          'Vérifier que les comptages de audit_qualite.sql correspondent exactement aux CSV bruts'
+        ]
+      },
+      {
+        id: 'm2',
+        tag: 'M2',
+        defaultName: 'Membre 2',
+        role: 'Data Engineer (Nettoyage & ETL)',
+        accent: 'var(--m2)',
+        accentBg: 'var(--m2-bg)',
+        branch: 'feature/m2-etl-cleaning',
+        files: ['data/raw/ (8 CSV Kaggle)', '02_sql/etl.sql'],
+        tasks: [
+          'Charger les 8 fichiers CSV Kaggle dans le schéma src (\\copy ou script Python)',
+          'Nettoyer staging : gérer customer_unique_id vs customer_id et dates de livraison vides',
+          'Traduire les catégories portugais → anglais et gérer les catégories nulles / sans traduction',
+          'Garder une seule note par commande (ex. dernier avis) et documenter la justification',
+          'Implémenter 02_sql/etl.sql : surrogate keys, délai (livraison - achat), retard (livraison - estimée)',
+          'Alimenter les dimensions puis fact_ventes et router les lignes invalides dans staging.rejets',
+          'Écrire les requêtes de preuve de réconciliation (lignes lues/chargées/rejetées + CA total)'
+        ],
+        tests: [
+          'Rejouer creation.sql puis etl.sql depuis zéro → 0 erreur',
+          'Preuve 1 : lignes lues (src) = lignes chargées (dw) + lignes rejetées (rejets) → écart = 0',
+          'Preuve 2 : SUM(prix) dans dw.fact_ventes = SUM(price) dans src → écart = 0.00',
+          'Vérifier 0 doublon sur les clés de dimensions et 0 clé étrangère orpheline'
+        ]
+      },
+      {
+        id: 'm3',
+        tag: 'M3',
+        defaultName: 'Membre 3',
+        role: 'Data Analyst & Développeur BI',
+        accent: 'var(--m3)',
+        accentBg: 'var(--m3-bg)',
+        branch: 'feature/m3-sql-dashboard',
+        files: ['02_sql/analyse.sql', '03_dashboard/*.pbix', '03_dashboard/screenshots/'],
+        tasks: [
+          'Ventes SQL : CA, nb commandes, panier moyen/mois + LAG, Top 10 catégories + part CA, GROUP BY ROLLUP',
+          'Livraison SQL : délai moyen et taux de retard par État + Top 5 États les plus mal servis',
+          'Satisfaction SQL : note moyenne (à temps vs retard) et par tranche (0, 1–3, 4–7, >7 jours)',
+          'Vendeurs SQL : classement RANK() par État + vendeurs >= 20 commandes avec note < 3',
+          'Rédiger 2 phrases d\'interprétation par question + 3 recommandations chiffrées pour la direction',
+          'Construire Power BI : Page « Direction » (KPIs cibles/alertes, courbe CA, carte Brésil)',
+          'Construire Power BI : Page « Opérations » (filtres, retard vs note, vendeurs à surveiller) + Page 3 avec M4'
+        ],
+        tests: [
+          'Exécuter analyse.sql complet après etl.sql → 0 erreur',
+          'Vérifier que chaque taux (retard, part, évolution) = rapport de deux sommes (jamais moyenne de taux)',
+          'Cross-check : CA, panier moyen, taux retard et note moyenne identiques entre SQL et Power BI',
+          'Tester tous les filtres croisés (État, catégorie) et exporter les captures des 3 pages'
+        ]
+      },
+      {
+        id: 'm4',
+        tag: 'M4',
+        defaultName: 'Membre 4',
+        role: 'Data Scientist (Défi IA & Scoring)',
+        accent: 'var(--m4)',
+        accentBg: 'var(--m4-bg)',
+        branch: 'feature/m4-ml-scoring',
+        files: ['04_ml_defi/extract_ml_data.sql', '04_ml_defi/olist_prediction_mecontentement.ipynb', '04_ml_defi/write_scores_to_dw.py'],
+        tasks: [
+          'Écrire extract_ml_data.sql sur dw : 1 ligne/commande livrée, cible mecontent = 1 si note <= 2',
+          'EDA dans le notebook : % mécontents, déséquilibre de classes, variables liées au mécontentement',
+          'Effectuer un split temporel (commandes anciennes → train, récentes → test) et justifier vs aléatoire',
+          'Entraîner DecisionTreeClassifier et RandomForestClassifier avec scikit-learn',
+          'Évaluer : matrice de confusion, précision, rappel, F1-score (critiquer accuracy + métrique service client)',
+          'Explicabilité : afficher feature importance + premières règles de l\'arbre (retard = cause principale ?)',
+          'Exécuter write_scores_to_dw.py vers dw.score_mecontentement et connecter la Page 3 avec M3'
+        ],
+        tests: [
+          'Test anti-leakage : aucune variable post-avis (commentaire, date réponse) dans les features X',
+          'Test split temporel : vérifier max(date_train) < min(date_test)',
+          'Reproductibilité : « Restart & Run All » du notebook sans erreur',
+          'Vérifier dw.score_mecontentement dans PostgreSQL : 0 NULL, probabilite ∈ [0,1], classe ∈ {0,1}'
+        ]
+      }
+    ];
+
+    const DELIVERABLES = [
+      { id: 'del-1', text: 'Schéma de l\'entrepôt (draw.io + image) avec sa demi-page de justification [M1]' },
+      { id: 'del-2', text: 'Scripts creation.sql, etl.sql et analyse.sql rejouables dans cet ordre sur base neuve [M1, M2, M3]' },
+      { id: 'del-3', text: 'Fichier du tableau de bord Power BI (.pbix) + captures haute résolution des pages [M3 + M4]' },
+      { id: 'del-4', text: 'Rapport final de 8 pages maximum + support de soutenance (10 min, 3 recommandations chiffrées) [Équipe]' },
+      { id: 'del-5', text: 'Défi IA : Notebook Jupyter exécuté + script write_scores_to_dw.py qui écrit dans dw.score_mecontentement [M4]' }
+    ];
+
+    const STORAGE_CHECKS = 'bi_bdia2_checks_v1';
+    const STORAGE_NAMES = 'bi_bdia2_names_v1';
+
+    let savedChecks = JSON.parse(localStorage.getItem(STORAGE_CHECKS) || '{}');
+    let savedNames = JSON.parse(localStorage.getItem(STORAGE_NAMES) || '{}');
+
+    function saveChecks() {
+      localStorage.setItem(STORAGE_CHECKS, JSON.stringify(savedChecks));
+    }
+
+    function saveNames() {
+      localStorage.setItem(STORAGE_NAMES, JSON.stringify(savedNames));
+    }
+
+    function renderMembers() {
+      const grid = document.getElementById('membersGrid');
+      grid.innerHTML = '';
+
+      MEMBERS.forEach(m => {
+        const displayName = savedNames[m.id] || m.defaultName;
+        const card = document.createElement('article');
+        card.className = 'member-card';
+        card.dataset.member = m.id;
+        card.style.setProperty('--accent', m.accent);
+        card.style.setProperty('--accent-bg', m.accentBg);
+
+        const taskItems = m.tasks.map((t, i) => {
+          const key = `${m.id}-task-${i}`;
+          const checked = !!savedChecks[key];
+          return `
+            <li class="${checked ? 'done' : ''}" data-key="${key}">
+              <input type="checkbox" ${checked ? 'checked' : ''} />
+              <span>${t}</span>
+            </li>
+          `;
+        }).join('');
+
+        const testItems = m.tests.map((t, i) => {
+          const key = `${m.id}-test-${i}`;
+          const checked = !!savedChecks[key];
+          return `
+            <li class="${checked ? 'done' : ''}" data-key="${key}">
+              <input type="checkbox" ${checked ? 'checked' : ''} />
+              <span>${t}</span>
+            </li>
+          `;
+        }).join('');
+
+        const fileChips = m.files.map(f => `<span class="chip">${f}</span>`).join('');
+
+        card.innerHTML = `
+          <div class="member-header">
+            <div>
+              <div class="member-name-wrap">
+                <span class="member-tag">${m.tag}</span>
+                <input class="member-name-input" type="text" value="${displayName}" data-member-name="${m.id}" aria-label="Nom ${m.tag}" />
+              </div>
+              <div class="member-role">${m.role}</div>
+            </div>
+            <div class="member-pct" id="pct-${m.id}">0%</div>
+          </div>
+
+          <div class="meta-chips">
+            <span class="chip branch">git: ${m.branch}</span>
+            ${fileChips}
+          </div>
+
+          <div>
+            <div class="section-title">Tâches à réaliser</div>
+            <ul class="checklist">${taskItems}</ul>
+          </div>
+
+          <div class="test-box">
+            <div class="section-title">Tests &amp; Validation obligatoires avant PR</div>
+            <ul class="checklist">${testItems}</ul>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      // Bind name inputs
+      document.querySelectorAll('.member-name-input').forEach(input => {
+        input.addEventListener('input', e => {
+          savedNames[e.target.dataset.memberName] = e.target.value;
+          saveNames();
+        });
+      });
+
+      // Bind checklist clicks
+      grid.querySelectorAll('.checklist li').forEach(li => {
+        li.addEventListener('click', e => {
+          const cb = li.querySelector('input[type="checkbox"]');
+          if (e.target !== cb) cb.checked = !cb.checked;
+          const key = li.dataset.key;
+          savedChecks[key] = cb.checked;
+          li.classList.toggle('done', cb.checked);
+          saveChecks();
+          updateProgress();
+        });
+      });
+    }
+
+    function renderDeliverables() {
+      const list = document.getElementById('deliverablesList');
+      list.innerHTML = DELIVERABLES.map(d => {
+        const checked = !!savedChecks[d.id];
+        return `
+          <li class="${checked ? 'done' : ''}" data-key="${d.id}">
+            <input type="checkbox" ${checked ? 'checked' : ''} />
+            <span>${d.text}</span>
+          </li>
+        `;
+      }).join('');
+
+      list.querySelectorAll('li').forEach(li => {
+        li.addEventListener('click', e => {
+          const cb = li.querySelector('input[type="checkbox"]');
+          if (e.target !== cb) cb.checked = !cb.checked;
+          const key = li.dataset.key;
+          savedChecks[key] = cb.checked;
+          li.classList.toggle('done', cb.checked);
+          saveChecks();
+          updateProgress();
+        });
+      });
+    }
+
+    function updateProgress() {
+      let total = 0;
+      let done = 0;
+
+      MEMBERS.forEach(m => {
+        const mTotal = m.tasks.length + m.tests.length;
+        let mDone = 0;
+        m.tasks.forEach((_, i) => { if (savedChecks[`${m.id}-task-${i}`]) mDone++; });
+        m.tests.forEach((_, i) => { if (savedChecks[`${m.id}-test-${i}`]) mDone++; });
+
+        total += mTotal;
+        done += mDone;
+
+        const pctEl = document.getElementById(`pct-${m.id}`);
+        if (pctEl) pctEl.textContent = `${Math.round((mDone / mTotal) * 100)}%`;
+      });
+
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('globalPct').textContent = `${pct}%`;
+      document.getElementById('globalBar').style.width = `${pct}%`;
+      document.getElementById('globalCount').textContent = `${done} / ${total} tâches & tests validés`;
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+      });
+    });
+
+    // Member filters
+    document.querySelectorAll('.pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        const filter = pill.dataset.filter;
+        document.querySelectorAll('.member-card').forEach(card => {
+          card.classList.toggle('hidden', filter !== 'all' && card.dataset.member !== filter);
+        });
+      });
+    });
+
+    // Reset button
+    document.getElementById('resetProgress').addEventListener('click', () => {
+      if (confirm('Réinitialiser toutes les cases cochées ?')) {
+        savedChecks = {};
+        saveChecks();
+        renderMembers();
+        renderDeliverables();
+        updateProgress();
+      }
+    });
+
+    // Copy buttons
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const block = btn.parentElement;
+        const text = block.innerText.replace(/^Copier\n?/, '').trim();
+        navigator.clipboard.writeText(text).then(() => {
+          const old = btn.textContent;
+          btn.textContent = 'Copié !';
+          setTimeout(() => { btn.textContent = old; }, 1500);
+        });
+      });
+    });
+
+    renderMembers();
+    renderDeliverables();
+    updateProgress();
+  </script>
+</body>
+</html>

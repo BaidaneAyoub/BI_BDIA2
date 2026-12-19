@@ -1,0 +1,14 @@
+-- ============================================================================
+-- 04_ml_defi/extract_ml_data.sql — Responsable : Membre 4 (Data Scientist)
+-- Objectif : Construire la table d'apprentissage depuis dw
+--            1 ligne par commande livrée, cible : mecontent = 1 si note <= 2
+--            ATTENTION : Aucune donnée post-avis (pas de commentaire !)
+-- ============================================================================
+
+-- TODO [Membre 4] :
+-- Colonnes attendues :
+--   order_id, date_achat (pour split temporel),
+--   delai_livraison, retard, frais_port_total, prix_total,
+--   nb_articles, nb_vendeurs, categorie_principale,
+--   mode_paiement, nb_echeances, meme_etat (0/1),
+--   mecontent (CASE WHEN note <= 2 THEN 1 ELSE 0 END)

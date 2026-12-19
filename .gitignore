@@ -1,0 +1,26 @@
+# Données brutes Kaggle (lourdes)
+data/raw/*.csv
+data/raw/*.zip
+
+# Fichiers sensibles & environnement
+.env
+*.env
+.venv/
+venv/
+env/
+
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Power BI temporaires
+*.pbix.tmp
+
+# OS & Éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
