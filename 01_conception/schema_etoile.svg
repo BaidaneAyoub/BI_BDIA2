@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 980" width="1560" height="980" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrowTeal" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#7c3aed"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1560" height="980" fill="#f8fafc"/>
+
+  <!-- Title Banner -->
+  <rect x="280" y="18" width="1000" height="62" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="780" y="44" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">Schéma en Étoile — Entrepôt de Données Olist (schéma dw)</text>
+  <text x="780" y="66" text-anchor="middle" font-size="12.5" fill="#475569">Grain : 1 ligne par article commandé (order_id, order_item_id) • Role-playing : dim_date (×3) &amp; dim_geographie (×2)</text>
+
+  <!-- CONNECTOR LINES (drawn behind boxes) -->
+  <!-- Fact -> dim_date (3 role-playing arrows) -->
+  <line x1="680" y1="290" x2="680" y2="232" stroke="#0284c7" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <rect x="615" y="250" width="102" height="18" rx="4" fill="#f8fafc"/>
+  <text x="666" y="263" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0369a1">date_achat_sk</text>
+
+  <line x1="780" y1="290" x2="780" y2="232" stroke="#0284c7" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <rect x="725" y="250" width="110" height="18" rx="4" fill="#f8fafc"/>
+  <text x="780" y="263" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0369a1">date_livraison_sk</text>
+
+  <line x1="880" y1="290" x2="880" y2="232" stroke="#0284c7" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <rect x="835" y="250" width="104" height="18" rx="4" fill="#f8fafc"/>
+  <text x="887" y="263" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0369a1">date_estimee_sk</text>
+
+  <!-- Fact -> dim_client -->
+  <path d="M 600 355 L 470 355 L 470 190 L 368 190" fill="none" stroke="#0d9488" stroke-width="2" marker-end="url(#arrowTeal)"/>
+  <rect x="405" y="178" width="90" height="18" rx="4" fill="#f8fafc"/>
+  <text x="450" y="191" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f766e">client_sk (N:1)</text>
+
+  <!-- Fact -> dim_geographie (×2) -->
+  <path d="M 600 440 L 495 440 L 495 405 L 368 405" fill="none" stroke="#0d9488" stroke-width="2" marker-end="url(#arrowTeal)"/>
+  <rect x="405" y="393" width="108" height="18" rx="4" fill="#f8fafc"/>
+  <text x="459" y="406" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f766e">geo_client_sk</text>
+
+  <path d="M 600 475 L 495 475 L 495 450 L 368 450" fill="none" stroke="#0d9488" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrowTeal)"/>
+  <rect x="400" y="439" width="118" height="18" rx="4" fill="#f8fafc"/>
+  <text x="459" y="452" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f766e">geo_vendeur_sk</text>
+
+  <!-- Fact -> dim_vendeur -->
+  <path d="M 600 565 L 470 565 L 470 645 L 368 645" fill="none" stroke="#0d9488" stroke-width="2" marker-end="url(#arrowTeal)"/>
+  <rect x="398" y="634" width="105" height="18" rx="4" fill="#f8fafc"/>
+  <text x="450" y="647" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f766e">vendeur_sk (N:1)</text>
+
+  <!-- Fact -> dim_produit -->
+  <path d="M 960 355 L 1085 355 L 1085 200 L 1182 200" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <rect x="1062" y="188" width="105" height="18" rx="4" fill="#f8fafc"/>
+  <text x="1114" y="201" text-anchor="middle" font-size="10.5" font-weight="600" fill="#b45309">produit_sk (N:1)</text>
+
+  <!-- Fact -> dim_statut -->
+  <path d="M 960 445 L 1182 445" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <rect x="1020" y="434" width="100" height="18" rx="4" fill="#f8fafc"/>
+  <text x="1070" y="447" text-anchor="middle" font-size="10.5" font-weight="600" fill="#b45309">statut_sk (N:1)</text>
+
+  <!-- Fact -> dim_paiement -->
+  <path d="M 960 565 L 1085 565 L 1085 645 L 1182 645" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <rect x="1058" y="634" width="112" height="18" rx="4" fill="#f8fafc"/>
+  <text x="1114" y="647" text-anchor="middle" font-size="10.5" font-weight="600" fill="#b45309">paiement_sk (N:1)</text>
+
+  <!-- Fact -> score_mecontentement -->
+  <line x1="780" y1="765" x2="780" y2="826" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrowPurple)"/>
+  <rect x="650" y="784" width="260" height="18" rx="4" fill="#f8fafc"/>
+  <text x="780" y="797" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6d28d9">order_id (lien logique N:1 — Dashboard Page 3)</text>
+
+  <!-- DIM_DATE (TOP CENTER) -->
+  <g filter="url(#shadow)">
+    <rect x="625" y="96" width="310" height="130" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+    <path d="M625,104 a8,8 0 0 1 8,-8 h294 a8,8 0 0 1 8,8 v22 h-310 z" fill="#0369a1"/>
+    <text x="780" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">dw.dim_date (Role-Playing ×3)</text>
+    <text x="640" y="144" font-size="11.5" fill="#0f172a"><tspan font-weight="700" fill="#0369a1">PK</tspan> date_sk (INT : YYYYMMDD / -1 inconnu)</text>
+    <text x="640" y="162" font-size="11.5" fill="#334155">• date_complete (DATE) • annee_mois (CHAR 7)</text>
+    <text x="640" y="180" font-size="11.5" fill="#334155">• annee, trimestre, mois, nom_mois</text>
+    <text x="640" y="198" font-size="11.5" fill="#334155">• semaine, jour, jour_semaine, nom_jour</text>
+    <text x="640" y="216" font-size="11.5" fill="#334155">• est_weekend (BOOLEAN)</text>
+  </g>
+
+  <!-- FACT_VENTES (CENTER) -->
+  <g filter="url(#shadow)">
+    <rect x="600" y="290" width="360" height="475" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
+    <path d="M600,300 a10,10 0 0 1 10,-10 h340 a10,10 0 0 1 10,10 v24 h-360 z" fill="#1e3a8a"/>
+    <text x="780" y="313" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">dw.fact_ventes (TABLE DE FAITS)</text>
+    <text x="616" y="344" font-size="12" fill="#0f172a"><tspan font-weight="700" fill="#1d4ed8">PK</tspan> vente_sk (BIGSERIAL)</text>
+    <line x1="612" y1="354" x2="948" y2="354" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="616" y="372" font-size="11.5" fill="#1e293b"><tspan font-weight="700" fill="#0369a1">FK</tspan> date_achat_sk, date_livraison_sk, date_estimee_sk</text>
+    <text x="616" y="390" font-size="11.5" fill="#1e293b"><tspan font-weight="700" fill="#0f766e">FK</tspan> client_sk, vendeur_sk</text>
+    <text x="616" y="408" font-size="11.5" fill="#1e293b"><tspan font-weight="700" fill="#0f766e">FK</tspan> geo_client_sk, geo_vendeur_sk</text>
+    <text x="616" y="426" font-size="11.5" fill="#1e293b"><tspan font-weight="700" fill="#b45309">FK</tspan> produit_sk, statut_sk, paiement_sk</text>
+    <line x1="612" y1="438" x2="948" y2="438" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="616" y="456" font-size="11.5" font-style="italic" font-weight="600" fill="#475569">Clés dégénérées (Grain) :</text>
+    <text x="616" y="474" font-size="11.5" fill="#1e293b">• order_id (VARCHAR)  • order_item_id (INT)</text>
+    <line x1="612" y1="486" x2="948" y2="486" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="616" y="504" font-size="11.5" font-style="italic" font-weight="600" fill="#15803d">Mesures Additives :</text>
+    <text x="616" y="522" font-size="11.5" fill="#1e293b">• prix (NUMERIC 10,2)</text>
+    <text x="616" y="540" font-size="11.5" fill="#1e293b">• frais_port (NUMERIC 10,2)</text>
+    <text x="616" y="558" font-size="11.5" fill="#1e293b">• montant_ligne (NUMERIC 10,2)</text>
+    <text x="616" y="576" font-size="11.5" fill="#1e293b">• quantite (SMALLINT = 1)</text>
+    <line x1="612" y1="588" x2="948" y2="588" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="616" y="606" font-size="11.5" font-style="italic" font-weight="600" fill="#b45309">Mesures Non-Additives / Niveau Commande :</text>
+    <text x="616" y="624" font-size="11.5" fill="#1e293b">• delai_livraison_jours (NUMERIC 6,2)</text>
+    <text x="616" y="642" font-size="11.5" fill="#1e293b">• retard_jours (NUMERIC 6,2)</text>
+    <text x="616" y="660" font-size="11.5" fill="#1e293b">• est_en_retard (SMALLINT 0/1)</text>
+    <text x="616" y="678" font-size="11.5" fill="#1e293b">• note_client (SMALLINT 1..5)</text>
+    <text x="616" y="696" font-size="11.5" fill="#1e293b">• meme_etat (SMALLINT 0/1)</text>
+    <text x="616" y="714" font-size="11.5" fill="#1e293b">• montant_paye_commande (NUMERIC 10,2)</text>
+    <text x="616" y="744" font-size="10.5" fill="#475569">UNIQUE (order_id, order_item_id)</text>
+  </g>
+
+  <!-- DIM_CLIENT (TOP LEFT) -->
+  <g filter="url(#shadow)">
+    <rect x="70" y="130" width="290" height="122" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+    <path d="M70,138 a8,8 0 0 1 8,-8 h274 a8,8 0 0 1 8,8 v22 h-290 z" fill="#0f766e"/>
+    <text x="215" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">dw.dim_client</text>
+    <text x="84" y="178" font-size="11.5" fill="#0f172a"><tspan font-weight="700" fill="#0f766e">PK</tspan> client_sk (SERIAL)</text>
+    <text x="84" y="196" font-size="11.5" fill="#0f172a"><tspan font-weight="700" fill="#0f766e">BK</tspan> customer_unique_id (UNIQUE)</text>
+    <text x="84" y="214" font-size="11.5" fill="#334155">• zip_code_prefix (VARCHAR 10)</text>
+    <text x="84" y="232" font-size="11.5" fill="#334155">• ville_client • etat_client (CHAR 2)</text>
+  </g>
+
+  <!-- DIM_GEOGRAPHIE (MID LEFT) -->
+  <g filter="url(#shadow)">
+    <rect x="70" y="355" width="290" height="142" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+    <path d="M70,363 a8,8 0 0 1 8,-8 h274 a8,8 0 0 1 8,8 v22 h-290 z" fill="#0f766e"/>
+    <text x="215" y="375" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">dw.dim_geographie (Role-Playing ×2)</text>
+    <text x="84" y="403" font-size="11.5" fill="#0f172a"><tspan font-weight="700" fill="#0f766e">PK</tspan> geo_sk (SERIAL)</text>
+    <text x="84" y="421" font-size="11.5" fill="#334155">• zip_code_prefix (VARCHAR 10)</text>
+    <text x="84" y="439" font-size="11.5" fill="#334155">• ville (VARCHAR)</text>
+    <text x="84" y="457" font-size="11.5" fill="#334155">• etat (CHAR 2) • nom_etat (VARCHAR)</text>
+    <text x="84" y="475" font-size="11.5" fill="#334155">• region_bresil (N, NE, CO, SE, S)</text>
+  </g>
+
+  <!-- DIM_VENDEUR (BOTTOM LEFT) -->
+  <g filter="url(#shadow)">
+    <rect x="70" y="585" width="290" height="122" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+    <path d="M70,593 a8,8 0 0 1 8,-8 h274 a8,8 0 0 1 8,8 v22 h-290 z" fill="#0f766e"/>
+    <text x="215" y="605" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">dw.dim_vendeur</text>
+    <text x="84" y="633" font-size="11.5" fill="#0f172a"><tspan font-weight="700" fill="#0f766e">PK</tspan> vendeur_sk (SERIAL)</text>
+    <text x="84" y="651" font-size="11.5" fill="#0f172a"><tspan font-weight="700" fill="#0f766e">BK</tspan> seller_id (UNIQUE)</text>
+    <text x="84" y="669" font-size="11.5" fill="#334155">• zip_code_prefix (VARCHAR 10)</text>
+    <text x="84" y="687" font-size="11.5" fill="#334155">• ville_vendeur • etat_vendeur (CHAR 2)</text>
+  </g>
+
+  <!-- DIM_PRODUIT (TOP RIGHT) -->
+  <g filter="url(#shadow)">
+    <rect x="1190" y="130" width="300" height="152" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <path d="M1190,138 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v22 h-300 z" fill="#b45309"/>
+    <text x="1340" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">dw.dim_produit</text>
+    <text x="1204" y="178" font-size="11.5" fill="#0f172a"><tspan font-weight="700" fill="#b45309">PK</tspan> produit_sk (SERIAL)</text>
+    <text x="1204" y="196" font-size="11.5" fill="#0f172a"><tspan font-weight="700" fill="#b45309">BK</tspan> product_id (UNIQUE)</text>
+    <text x="1204" y="214" font-size="11.5" fill="#334155">• categorie_pt • categorie_en (traduite)</text>
+    <text x="1204" y="232" font-size="11.5" fill="#334155">• poids_g • volume_cm3 (NUMERIC)</text>
+    <text x="1204" y="250" font-size="11.5" fill="#334155">• longueur_cm, hauteur_cm, largeur_cm</text>
+    <text x="1204" y="268" font-size="11.5" fill="#334155">• nb_photos (INT)</text>
+  </g>
+
+  <!-- DIM_STATUT (MID RIGHT) -->
+  <g filter="url(#shadow)">
+    <rect x="1190" y="382" width="300" height="122" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <path d="M1190,390 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v22 h-300 z" fill="#b45309"/>
+    <text x="1340" y="402" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">dw.dim_statut</text>
+    <text x="1204" y="430" font-size="11.5" fill="#0f172a"><tspan font-weight="700" fill="#b45309">PK</tspan> statut_sk (SERIAL)</text>
+    <text x="1204" y="448" font-size="11.5" fill="#0f172a"><tspan font-weight="700" fill="#b45309">BK</tspan> order_status (UNIQUE)</text>
+    <text x="1204" y="466" font-size="11.5" fill="#334155">• libelle_fr (VARCHAR)</text>
+    <text x="1204" y="484" font-size="11.5" fill="#334155">• est_livree (BOOL) • est_annulee (BOOL)</text>
+  </g>
+
+  <!-- DIM_PAIEMENT (BOTTOM RIGHT) -->
+  <g filter="url(#shadow)">
+    <rect x="1190" y="582" width="300" height="126" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <path d="M1190,590 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v22 h-300 z" fill="#b45309"/>
+    <text x="1340" y="602" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">dw.dim_paiement</text>
+    <text x="1204" y="630" font-size="11.5" fill="#0f172a"><tspan font-weight="700" fill="#b45309">PK</tspan> paiement_sk (SERIAL)</text>
+    <text x="1204" y="648" font-size="11.5" fill="#334155">• mode_paiement_principal (VARCHAR)</text>
+    <text x="1204" y="666" font-size="11.5" fill="#334155">• nb_echeances_max (INT)</text>
+    <text x="1204" y="684" font-size="11.5" fill="#334155">• est_multi_paiement (BOOLEAN)</text>
+  </g>
+
+  <!-- SCORE_MECONTENTEMENT (BOTTOM CENTER) -->
+  <g filter="url(#shadow)">
+    <rect x="595" y="835" width="370" height="114" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+    <path d="M595,843 a8,8 0 0 1 8,-8 h354 a8,8 0 0 1 8,8 v22 h-370 z" fill="#6d28d9"/>
+    <text x="780" y="855" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">dw.score_mecontentement (Réintégration IA)</text>
+    <text x="612" y="883" font-size="11.5" fill="#0f172a"><tspan font-weight="700" fill="#6d28d9">PK</tspan> order_id (VARCHAR)</text>
+    <text x="612" y="901" font-size="11.5" fill="#334155">• probabilite (NUMERIC 5,4 — CHECK 0..1)</text>
+    <text x="612" y="919" font-size="11.5" fill="#334155">• classe_predite (SMALLINT — CHECK 0/1)</text>
+    <text x="612" y="937" font-size="11.5" fill="#334155">• date_calcul (TIMESTAMP)</text>
+  </g>
+</svg>
