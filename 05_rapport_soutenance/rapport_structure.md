@@ -46,19 +46,26 @@ Pour répondre simultanément aux quatre axes décisionnels et alimenter le mod�
 - **`staging`** : tables intermédiaires nettoyées, référentiel des 27 États brésiliens (`ref_etats_bresil`), table d'audit (`audit_qualite_resultats`) et table de traçabilité des anomalies (`rejets`).
 - **`dw`** : 7 dimensions avec clés de substitution, table de faits `fact_ventes` (10 clés étrangères, indexée), 5 vues *role-playing* et table `score_mecontentement`.
 
-### 3.2 Tableau d'Audit Qualité (`02_sql/audit_qualite.sql`) *(Structure M1 — Nombres à compléter par M2 après import CSV)*
+### 3.2 Audit des huit CSV Olist *(M1 et M2)*
 
 | Défaut détecté dans `src` | Nombre | Règle de traitement appliquée dans `etl.sql` |
 | :--- | :---: | :--- |
-| Commandes sans date de livraison | `[TODO M2]` | `date_livraison_sk = -1`, délai/retard = `NULL` ; exclu des KPIs livraison & ML |
-| Produits sans catégorie / sans traduction | `[TODO M2]` | Imputation `'unknown'` / mapping manuel (`pc_gamer`, etc.) |
-| Commandes avec plusieurs avis | `[TODO M2]` | Conservation de l'avis le plus récent (`review_creation_date DESC`) |
-| Écart `|montant payé - (prix + port)| > 0,01` | `[TODO M2]` | Référence CA = `SUM(prix)` de `order_items` ; paiement conservé à titre informatif |
-| Commandes sans article / anomalies dates ou montants | `[TODO M2]` | Routage explicite vers `staging.rejets` |
+| Commandes sans livraison datée, dont statut livré | 2 965, dont 8 | Clé date −1, délai et retard NULL. Avertissement pour les 8 commandes marquées livrées. |
+| Produits sans catégorie / sans traduction | 610 / 13 | Catégorie `unknown` / correspondance manuelle pour 3 produits de jeu et 10 appareils de cuisine. |
+| Commandes avec plusieurs avis / sans avis | 547 / 768 | Dernier avis pour refléter l'opinion finale. Note NULL en l'absence d'avis. |
+| Écart absolu entre paiement et prix avec port supérieur à 0,01 R$ | 303 | Conserver le paiement séparément et calculer le CA hors port. |
+| Commandes sans article / dates incohérentes ou montants invalides | 775 / 0 | Journaliser les motifs dans `staging.rejets`. |
+| Écart entre `customer_id` et `customer_unique_id` distincts | 3 345 | Rattacher 99 441 identifiants à 96 096 clients uniques. |
 
 ### 3.3 Alimentation ETL et Preuves de Réconciliation *(M2)*
-- `[TODO M2]` : Résumer les étapes de `02_sql/etl.sql` (surrogate keys, traduction, délai & retard, justification de la règle sur la note unique).
-- `[TODO M2]` : Insérer le tableau des preuves SQL : `lignes lues = lignes chargées + lignes rejetées` (écart = 0) et `CA total dw = somme prix src` (écart = 0,00 R$).
+Après import dans `src`, nous regroupons les paiements et sélectionnons un avis par commande dans `staging` avant la jointure aux articles. Les clés de substitution relient chaque vente au client unique et à l'adresse de cet achat. Le délai compte les jours civils entre achat et livraison. Le retard mesure l'écart signé entre livraison réelle et date prévue.
+
+| Contrôle dans `staging.reconciliation` | Source | Entrepôt | Écart |
+| :--- | ---: | ---: | ---: |
+| Articles lus = chargés + rejetés | 112 650 | 112 650 + 0 | 0 |
+| CA hors port en R$ | 13 591 643,70 | 13 591 643,70 | 0,00 |
+
+Les ventes couvrent **98 666 commandes**. Les 775 commandes sans article et les 8 avertissements concernent des commandes. Aucun article n'a été rejeté.
 
 ---
 

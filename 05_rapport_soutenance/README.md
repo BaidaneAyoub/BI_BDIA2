@@ -1,7 +1,7 @@
 # Rapport Final (8 pages max) & Soutenance (10 min)
 
 ## Fichiers du dossier
-- [`rapport_structure.md`](rapport_structure.md) : Trame complète du rapport (respectant la limite de **8 pages max**), avec les sections de conception et qualité déjà rédigées et des balises `[TODO M2/M3/M4]` pour les autres membres.
+- [`rapport_structure.md`](rapport_structure.md) contient les sections de conception, d'audit et d'ETL rédigées ainsi que les parties à compléter par M3 et M4. Le rapport final doit tenir en **8 pages maximum**.
 - [`plan_soutenance.md`](plan_soutenance.md) : Découpage des 10 slides pour la soutenance de 10 minutes (2 min 30 par membre).
 
 ## Contribution de chaque membre
