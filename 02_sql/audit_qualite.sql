@@ -94,7 +94,12 @@ FROM avis_par_commande;
 
 -- ----------------------------------------------------------------------------
 -- 4. ÉCART ENTRE MONTANT PAYÉ ET SOMME (PRIX + FRAIS DE PORT)
---    Tolérance : 0.01 R$ pour absorber les arrondis en virgule flottante
+--    On affiche les deux seuils :
+--      - écart non nul (> 0) : total brut des écarts (576 sur Olist)
+--      - écart > 0,01 R$     : écarts métiers réels (303 sur Olist)
+--    Justification de la tolérance de 0,01 R$ (1 centavo) : les 273 écarts
+--    compris dans ]0 ; 0,01 R$] proviennent uniquement d'arrondis bancaires
+--    ou de divisions d'échéances en virgule flottante.
 -- ----------------------------------------------------------------------------
 WITH items_cmd AS (
     SELECT
@@ -123,9 +128,11 @@ comparaison AS (
     LEFT JOIN pay_cmd   p ON o.order_id = p.order_id
 )
 SELECT
-    COUNT(*) FILTER (WHERE NOT sans_items AND NOT sans_paiement AND ecart_abs > 0.01) AS nb_cmd_ecart_paiement_gt_0_01,
-    COUNT(*) FILTER (WHERE NOT sans_items AND NOT sans_paiement AND ecart_abs > 1.00) AS nb_cmd_ecart_paiement_gt_1_00,
-    ROUND(COALESCE(MAX(ecart_abs) FILTER (WHERE NOT sans_items AND NOT sans_paiement), 0), 2) AS ecart_max_br,
+    COUNT(*) FILTER (WHERE NOT sans_items AND NOT sans_paiement AND ecart_abs > 0)                        AS nb_cmd_ecart_paiement_non_nul,
+    COUNT(*) FILTER (WHERE NOT sans_items AND NOT sans_paiement AND ecart_abs > 0 AND ecart_abs <= 0.01)  AS nb_cmd_ecart_arrondi_le_0_01,
+    COUNT(*) FILTER (WHERE NOT sans_items AND NOT sans_paiement AND ecart_abs > 0.01)                     AS nb_cmd_ecart_paiement_gt_0_01,
+    COUNT(*) FILTER (WHERE NOT sans_items AND NOT sans_paiement AND ecart_abs > 1.00)                     AS nb_cmd_ecart_paiement_gt_1_00,
+    ROUND(COALESCE(MAX(ecart_abs) FILTER (WHERE NOT sans_items AND NOT sans_paiement), 0), 2)             AS ecart_max_br,
     COUNT(*) FILTER (WHERE sans_items)    AS nb_cmd_sans_articles,
     COUNT(*) FILTER (WHERE sans_paiement) AS nb_cmd_sans_paiement
 FROM comparaison;
@@ -204,13 +211,22 @@ SELECT
     'Conserver dans fact_ventes avec note_client = NULL ; exclure uniquement des calculs de note moyenne et de l''apprentissage supervisé ML.'
 UNION ALL
 SELECT
+    'Commandes avec écart non nul |montant payé - (prix + port)| > 0',
+    (SELECT COUNT(*)
+     FROM src.olist_orders_dataset o
+     INNER JOIN items_cmd i ON o.order_id = i.order_id
+     INNER JOIN pay_cmd   p ON o.order_id = p.order_id
+     WHERE ABS(p.total_paye - i.total_items_port) > 0),
+    'Total brut des écarts de paiement : inclut les micro-écarts <= 0,01 R$ (1 centavo) dus aux arrondis bancaires et au fractionnement des échéances, ainsi que les écarts réels > 0,01 R$.'
+UNION ALL
+SELECT
     'Commandes avec écart |montant payé - (prix + port)| > 0,01',
     (SELECT COUNT(*)
      FROM src.olist_orders_dataset o
      INNER JOIN items_cmd i ON o.order_id = i.order_id
      INNER JOIN pay_cmd   p ON o.order_id = p.order_id
      WHERE ABS(p.total_paye - i.total_items_port) > 0.01),
-    'Utiliser SUM(prix) de order_items comme référence officielle du CA (réconciliation exigée avec le fichier source) et conserver montant_paye_commande à titre informatif (écarts liés aux bons d''achat / frais de fractionnement).'
+    'Tolérance de 0,01 R$ justifiée pour ignorer les simples arrondis au centavo ; pour les écarts significatifs restants (bons d''achat, remises, frais), utiliser SUM(prix) de order_items comme référence officielle du CA et conserver montant_paye_commande à titre informatif.'
 UNION ALL
 SELECT
     'Commandes sans ligne d''article (order_items)',
