@@ -25,3 +25,6 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+# Copies locales numérotées du fichier de répartition à la racine
+/repartition_equipe ([0-9]*).html
