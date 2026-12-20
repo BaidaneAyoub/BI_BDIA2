@@ -71,17 +71,36 @@ BI_BDIA2/
 
 ## Installation et Exécution
 
+### Démarrage du membre 3 sous Windows
+
+Le dépôt contient les scripts SQL et les tests. Chaque membre crée sa propre base locale avec les CSV Kaggle. Aucun accès au PC ou aux identifiants du membre 2 n'est nécessaire.
+
+1. Installer [PostgreSQL pour Windows](https://www.postgresql.org/download/windows/) (versions 16 et 18 testées). Sélectionner le serveur et les outils en ligne de commande (`psql`, `createdb`). L'installateur propose aussi **pgAdmin 4**, facultatif pour explorer les tables. Noter le port choisi et conserver le mot de passe local de `postgres`.
+2. Installer [Power BI Desktop](https://learn.microsoft.com/fr-fr/power-bi/fundamentals/desktop-get-the-desktop). La version actuelle inclut le [connecteur PostgreSQL](https://learn.microsoft.com/fr-fr/power-query/connectors/postgresql). Python est réservé au défi IA du membre 4.
+3. Récupérer la dernière version de `main`, puis travailler sur `feature/m3-sql-dashboard`. Suivre les étapes 1 et 2 ci-dessous pour charger les données. Passer ensuite à l'étape 4 pour le tableau de bord.
+
 ### 1. Données sources
 Télécharger [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) et extraire les CSV dans `data/raw/`, sauf `olist_geolocation_dataset.csv`. Les adresses des clients et des vendeurs suffisent pour la dimension géographique. Conserver les noms d'origine et les fichiers en local.
 
 ### 2. Base PostgreSQL (scripts rejouables dans l'ordre)
-Depuis la racine du dépôt, utiliser **une base neuve dédiée**. `creation.sql` supprime et recrée les schémas `src`, `staging` et `dw`, y compris les scores ML. Arrêter en cas d'erreur de création de la base. Sous Windows, ajouter le répertoire `bin` de PostgreSQL au PATH de la session et définir `$env:PGCLIENTENCODING = 'UTF8'` dans PowerShell.
+Ouvrir PowerShell à la racine du dépôt. L'import utilise la commande `\copy` de **psql**, à exécuter dans le terminal. Utiliser **une base neuve dédiée** car `creation.sql` supprime et recrée les schémas `src`, `staging` et `dw`, y compris les scores ML. Adapter la version et le port à l'installation locale.
 
-```bash
-createdb -U postgres olist_bi
-psql -X -v ON_ERROR_STOP=1 -U postgres -d olist_bi -f 02_sql/creation.sql -f 02_sql/import_src.sql -f 02_sql/audit_qualite.sql -f 02_sql/etl.sql -f 02_sql/tests_m2.sql
-psql -X -v ON_ERROR_STOP=1 -U postgres -d olist_bi -f 02_sql/analyse.sql
+```powershell
+$env:Path = "C:\Program Files\PostgreSQL\18\bin;$env:Path"
+$env:PGCLIENTENCODING = 'UTF8'
+$env:PGHOST = 'localhost'
+$env:PGPORT = '5432'
+createdb -U postgres -E UTF8 -T template0 olist_bi
+if ($LASTEXITCODE -eq 0) {
+    psql -X -v ON_ERROR_STOP=1 -U postgres -d olist_bi -f 02_sql/creation.sql -f 02_sql/import_src.sql -f 02_sql/audit_qualite.sql -f 02_sql/etl.sql -f 02_sql/tests_m2.sql
+}
 ```
+
+Vérifier les huit messages `[PASS] M2` et les totaux de `staging.reconciliation` avant de connecter Power BI. Si la base existe déjà, le bloc ci-dessus la conserve. Vérifier son contenu avant tout rechargement.
+
+| Articles chargés | Commandes avec article | CA hors port | Écart articles | Écart CA |
+| ---: | ---: | ---: | ---: | ---: |
+| 112 650 | 98 666 | 13 591 643,70 R$ | 0 | 0,00 R$ |
 
 Pour rejouer uniquement les transformations, exécuter `etl.sql` puis `tests_m2.sql` sur les sources déjà importées et auditées. L'ETL recharge les tables intermédiaires et les ventes dans une transaction. Il conserve les scores et l'audit. Si les sources changent, rejouer aussi l'import et l'audit, puis recalculer les scores. Les volumes de contrôle correspondent à la version Kaggle du projet.
 
@@ -102,4 +121,7 @@ python 04_ml_defi/write_scores_to_dw.py
 ```
 
 ### 4. Tableau de bord
-Ouvrir le fichier `.pbix` situé dans `03_dashboard/` avec **Power BI Desktop** et actualiser la connexion PostgreSQL vers le schéma `dw`.
+1. Compléter [les analyses SQL](02_sql/analyse.sql) et les exécuter avec `psql -X -v ON_ERROR_STOP=1 -U postgres -d olist_bi -f 02_sql/analyse.sql` dans la même session PowerShell.
+2. Dans Power BI Desktop, choisir **Obtenir des données → Base de données PostgreSQL**. Saisir `localhost:5432` (adapter le port) et `olist_bi`, choisir **Importer** et utiliser les identifiants PostgreSQL locaux.
+3. Charger `dw.fact_ventes` et les dimensions de `dw`. Pour les dates et les lieux, les vues `v_dim_date_achat`, `v_dim_date_livraison`, `v_dim_date_estimee`, `v_dim_geo_client` et `v_dim_geo_vendeur` distinguent les rôles. Vérifier les relations plusieurs-à-un sur les clés `*_sk`.
+4. Créer le fichier `.pbix` dans [03_dashboard](03_dashboard/README.md). Les pages **Direction** et **Opérations** sont réalisables dès le chargement. La page **Clients à risque** attend les scores de M4 dans `dw.score_mecontentement`.
