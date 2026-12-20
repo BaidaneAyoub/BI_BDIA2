@@ -1,16 +1,13 @@
-# Étape 1 — Conception de l'Entrepôt (Membre 1)
+# Étape 1 — Conception de l'Entrepôt de Données
 
-## Livrables attendus
-- `schema_etoile.drawio` (+ export PNG/PDF pour le rapport)
-- `justification.md` (demi-page de justification)
+Ce dossier contient l'ensemble des livrables de conception du Data Warehouse **Olist** (schéma `dw`).
 
-## Checklist de Conception
-1. **Indicateurs & Axes d'analyse** répondant aux 4 questions (Ventes, Livraison, Satisfaction, Vendeurs).
-2. **Processus métier & Phrase de grain** : discuter *1 ligne par commande* vs *1 ligne par article commandé* (recommandé : 1 ligne par article commandé pour analyser par produit, catégorie et vendeur).
-3. **Schéma en étoile** :
-   - Table de faits : `fact_ventes` (`prix`, `frais_port`, `delai_livraison`, `retard`, `note`, ...)
-   - Dimensions : `dim_date`, `dim_client`, `dim_vendeur`, `dim_produit`, `dim_geographie`, `dim_statut`
-4. **Role-playing dimension (`dim_date`)** : 3 clés étrangères dans `fact_ventes` (`date_achat_sk`, `date_livraison_sk`, `date_estimee_sk`) pointant vers une seule table `dim_date`.
-5. **Classification des mesures** :
-   - Additives : `prix`, `frais_port`, `quantite`
-   - Semi-additives / Non-additives : `delai_livraison`, `retard`, `note`, `panier_moyen`, `taux_retard`
+## Fichiers du dossier
+- [`schema_etoile.drawio`](schema_etoile.drawio) : Schéma en étoile éditable sous [draw.io / diagrams.net](https://app.diagrams.net/).
+- [`schema_etoile.svg`](schema_etoile.svg) : Export vectoriel haute définition du schéma en étoile.
+- [`justification.md`](justification.md) : Demi-page de justification prête pour le rapport + détail complet (KPIs/axes, choix du grain, dictionnaire du schéma, *role-playing* `dim_date`, classification des mesures).
+- [`regles_qualite.md`](regles_qualite.md) : Matrice des 10 contrôles qualité (`audit_qualite.sql`) et règles de traitement convenues avec l'ETL.
+
+## Aperçu du Schéma en Étoile
+
+![Schéma en étoile Olist DW](schema_etoile.svg)

@@ -1,0 +1,91 @@
+# Rapport de Projet — Informatique Décisionnelle (BI & IA)
+
+> **École Nationale des Sciences Appliquées de Tétouan (ENSA Tétouan)**  
+> **Filière :** Sciences des Données, Big Data & Intelligence Artificielle — **A.U. 2026–2027**  
+> **Module :** Informatique Décisionnelle | **Encadrant :** Pr. N. EL AYAT  
+> **Sujet :** Piloter une place de marché en ligne (*Brazilian E-Commerce Public Dataset by Olist*)  
+> **Équipe :** Membre 1 (Architecte DW) • Membre 2 (Data Engineer ETL) • Membre 3 (Data Analyst & BI) • Membre 4 (Data Scientist IA)
+
+> *Contrainte de format : **8 pages maximum** (budget indicatif ci-dessous).*
+
+---
+
+## 1. Contexte et Objectifs Métier *(Page 1 — Rédigé par M1)*
+
+**Olist** est une place de marché brésilienne qui met en relation des milliers de petits commerçants, des acheteurs finaux et des transporteurs, sans détenir de stock propre. Le jeu de données réel et anonymisé publié sur Kaggle couvre environ **100 000 commandes** réalisées entre **2016 et 2018**, réparties sur **8 fichiers CSV** hétérogènes (`orders`, `order_items`, `payments`, `reviews`, `customers`, `sellers`, `products`, `category_translation`).
+
+Notre mission d'équipe BI consiste à concevoir, alimenter et exploiter un entrepôt de données décisionnel sous **PostgreSQL** afin de répondre à quatre questions stratégiques de la direction :
+1. **Ventes :** Comment évoluent le chiffre d'affaires (CA) et le panier moyen par mois, par catégorie et par région ?
+2. **Livraison :** Les commandes arrivent-elles à temps ? Quelles régions sont les plus mal servies ?
+3. **Satisfaction :** Les retards de livraison font-ils chuter les notes attribuées par les clients ?
+4. **Vendeurs :** Quels vendeurs génèrent le plus de CA et lesquels posent problème ?
+
+En complément, un **défi d'Intelligence Artificielle** vise à passer du constat à l'anticipation : détecter dès la livraison les commandes risquant une mauvaise note (`<= 2/5`) et réintégrer ces scores dans l'entrepôt (`dw.score_mecontentement`) pour alimenter le tableau de bord décisionnel.
+
+---
+
+## 2. Conception de l'Entrepôt de Données *(Pages 2–3 — Rédigé par M1)*
+
+### 2.1 Justification de la Modélisation (Demi-page)
+Pour répondre simultanément aux quatre axes décisionnels et alimenter le modèle prédictif sans recourir aux données brutes, nous adoptons une architecture de **Kimball en schéma en étoile** dans le schéma PostgreSQL `dw` autour d'une table de faits centrale `dw.fact_ventes`.
+
+- **Processus métier et phrase de grain :** *« Une ligne de `dw.fact_ventes` représente un article commandé (`order_id`, `order_item_id`) vendu par un vendeur donné à un client donné dans le cadre d'une commande Olist. »* Le grain *article* a été préféré au grain *commande* car une commande multi-articles peut associer plusieurs catégories de produits et plusieurs vendeurs ; le grain commande perdrait cette granularité. Le grain *article* assure en outre une réconciliation exacte du CA (`SUM(prix)`) avec `olist_order_items_dataset`, tandis que les clés dégénérées (`order_id`, `order_item_id`) permettent de dédoublonner proprement les métriques au niveau commande (panier moyen, taux de retard, note moyenne).
+- **Dimensions et rôles multiples (*Role-Playing*) :** Sept dimensions entourent `fact_ventes` : `dim_date`, `dim_client` (dédoublonnée sur `customer_unique_id`), `dim_vendeur`, `dim_produit` (catégories traduites en anglais), `dim_geographie` (États et 5 régions du Brésil), `dim_statut` et `dim_paiement` (profil de paiement pour le défi IA). Une **unique table `dim_date`** porte les trois rôles temporels via trois clés étrangères (`date_achat_sk`, `date_livraison_sk`, `date_estimee_sk`), et `dim_geographie` porte les deux rôles client et vendeur (`geo_client_sk`, `geo_vendeur_sk`). Une ligne sentinelle `sk = -1` (*Inconnu*) dans chaque dimension empêche toute perte de ligne lors des jointures internes (notamment pour les dates de livraison absentes).
+- **Classification des mesures :** `prix`, `frais_port`, `montant_ligne` et `quantite` sont **additives** ; `delai_livraison_jours`, `retard_jours`, `note_client` et `montant_paye_commande` sont **non-additives** au grain article (moyenne ou agrégation après dédoublonnage sur `order_id`) ; tous les taux (`taux_retard`, `part_CA`, `evolution_MoM`) sont calculés strictement comme des **rapports de deux sommes**.
+
+### 2.2 Schéma en Étoile (`dw`)
+
+![Schéma en étoile Olist DW](../01_conception/schema_etoile.svg)
+
+---
+
+## 3. Construction, Contrôle Qualité et ETL *(Page 4 — M1 + M2)*
+
+### 3.1 Architecture PostgreSQL en 3 Schémas *(M1)*
+- **`src`** : 8 tables miroir des CSV Kaggle, sans contrainte bloquante afin d'absorber 100 % des lignes brutes.
+- **`staging`** : tables intermédiaires nettoyées, référentiel des 27 États brésiliens (`ref_etats_bresil`), table d'audit (`audit_qualite_resultats`) et table de traçabilité des anomalies (`rejets`).
+- **`dw`** : 7 dimensions avec clés de substitution, table de faits `fact_ventes` (10 clés étrangères, indexée), 5 vues *role-playing* et table `score_mecontentement`.
+
+### 3.2 Tableau d'Audit Qualité (`02_sql/audit_qualite.sql`) *(Structure M1 — Nombres à compléter par M2 après import CSV)*
+
+| Défaut détecté dans `src` | Nombre | Règle de traitement appliquée dans `etl.sql` |
+| :--- | :---: | :--- |
+| Commandes sans date de livraison | `[TODO M2]` | `date_livraison_sk = -1`, délai/retard = `NULL` ; exclu des KPIs livraison & ML |
+| Produits sans catégorie / sans traduction | `[TODO M2]` | Imputation `'unknown'` / mapping manuel (`pc_gamer`, etc.) |
+| Commandes avec plusieurs avis | `[TODO M2]` | Conservation de l'avis le plus récent (`review_creation_date DESC`) |
+| Écart `|montant payé - (prix + port)| > 0,01` | `[TODO M2]` | Référence CA = `SUM(prix)` de `order_items` ; paiement conservé à titre informatif |
+| Commandes sans article / anomalies dates ou montants | `[TODO M2]` | Routage explicite vers `staging.rejets` |
+
+### 3.3 Alimentation ETL et Preuves de Réconciliation *(M2)*
+- `[TODO M2]` : Résumer les étapes de `02_sql/etl.sql` (surrogate keys, traduction, délai & retard, justification de la règle sur la note unique).
+- `[TODO M2]` : Insérer le tableau des preuves SQL : `lignes lues = lignes chargées + lignes rejetées` (écart = 0) et `CA total dw = somme prix src` (écart = 0,00 R$).
+
+---
+
+## 4. Analyses SQL et Enseignements Métier *(Page 5 — M3)*
+
+- `[TODO M3]` **Ventes :** Évolution mensuelle du CA, panier moyen (`LAG`), Top 10 catégories et part du CA, sous-totaux `GROUP BY ROLLUP` + 2 phrases d'interprétation par requête.
+- `[TODO M3]` **Livraison :** Délai moyen et taux de retard par État + Top 5 États les plus mal servis + interprétation.
+- `[TODO M3]` **Satisfaction :** Note moyenne à temps vs retard et par tranche de jours (`0`, `1–3`, `4–7`, `>7`) + interprétation.
+- `[TODO M3]` **Vendeurs :** Classement `RANK()` par État et liste des vendeurs critiques (`>= 20` commandes et note `< 3`) + interprétation.
+
+---
+
+## 5. Tableau de Bord Power BI et Recommandations Chiffrées *(Page 6 — M3)*
+
+- `[TODO M3]` Captures annotées des pages **« Direction »** et **« Opérations »** (`../03_dashboard/screenshots/`).
+- `[TODO M3]` **Trois recommandations chiffrées** pour la direction (action concrète, cible, impact estimé).
+
+---
+
+## 6. Défi Final IA : Prédire les Clients Mécontents *(Pages 7–8 — M4)*
+
+- `[TODO M4]` **Préparation & EDA :** Extraction SQL depuis `dw` (1 ligne/commande livrée, cible `mecontent = 1` si `note <= 2`, zéro *data leakage*), taux de mécontents et déséquilibre de classes.
+- `[TODO M4]` **Modélisation & Split Temporel :** Justification du split temporel vs aléatoire ; comparaison Arbre de décision vs Forêt aléatoire (matrice de confusion, précision, rappel, F1-score ; pourquoi l'accuracy seule est trompeuse ; métrique prioritaire pour le service client).
+- `[TODO M4]` **Explicabilité :** Importance des variables et premières règles de l'arbre (rôle du retard de livraison).
+- `[TODO M4 + M3]` **Réintégration BI ↔ IA :** Écriture dans `dw.score_mecontentement` et capture de la Page 3 **« Clients à risque »**.
+
+---
+
+## 7. Conclusion *(Fin Page 8 — Équipe)*
+- `[TODO Équipe]` Bilan de la démarche décisionnelle de bout en bout (entrepôt réconcilié → tableau de bord → prédiction proactive réintégrée) et perspectives d'amélioration.
