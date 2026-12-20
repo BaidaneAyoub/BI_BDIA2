@@ -102,8 +102,8 @@ BEGIN
        OR (SELECT count(*) FROM staging.rejets WHERE motif_rejet = 'COMMANDE_SANS_ARTICLE') <> 775
        OR (SELECT count(*) FROM staging.rejets WHERE motif_rejet = 'LIVREE_SANS_DATE') <> 8
        OR (SELECT array_agg(nombre ORDER BY audit_id) FROM staging.audit_qualite_resultats)
-          IS DISTINCT FROM ARRAY[2965,8,610,13,547,768,303,775,3345,0]::bigint[] THEN
+          IS DISTINCT FROM ARRAY[2965,8,610,13,547,768,576,303,775,3345,0]::bigint[] THEN
         RAISE EXCEPTION 'M2.8 Vérifier audit et rejets';
     END IF;
-    RAISE NOTICE '[PASS] M2.8 Dix contrôles source, 775 commandes sans article et 8 avertissements';
+    RAISE NOTICE '[PASS] M2.8 Onze contrôles source, 775 commandes sans article et 8 avertissements';
 END $$;
