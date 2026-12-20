@@ -120,5 +120,5 @@ BEGIN
        ) THEN
         RAISE EXCEPTION 'M2.8 Vérifier audit et rejets';
     END IF;
-    RAISE NOTICE '[PASS] M2.8 Dix contrôles source, 775 commandes sans article et 8 avertissements';
+    RAISE NOTICE '[PASS] M2.8 Onze contrôles source, 775 commandes sans article et 8 avertissements';
 END $$;

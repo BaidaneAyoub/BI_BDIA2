@@ -108,16 +108,16 @@
     <text x="616" y="504" font-size="11.5" font-style="italic" font-weight="600" fill="#15803d">Mesures Additives :</text>
     <text x="616" y="522" font-size="11.5" fill="#1e293b">• prix (NUMERIC 10,2)</text>
     <text x="616" y="540" font-size="11.5" fill="#1e293b">• frais_port (NUMERIC 10,2)</text>
-    <text x="616" y="558" font-size="11.5" fill="#1e293b">• montant_ligne (NUMERIC 10,2)</text>
+    <text x="616" y="558" font-size="11.5" fill="#1e293b">• montant_ligne (NUMERIC 12,2)</text>
     <text x="616" y="576" font-size="11.5" fill="#1e293b">• quantite (SMALLINT = 1)</text>
     <line x1="612" y1="588" x2="948" y2="588" stroke="#bfdbfe" stroke-width="1"/>
     <text x="616" y="606" font-size="11.5" font-style="italic" font-weight="600" fill="#b45309">Mesures Non-Additives / Niveau Commande :</text>
-    <text x="616" y="624" font-size="11.5" fill="#1e293b">• delai_livraison_jours (NUMERIC 6,2)</text>
-    <text x="616" y="642" font-size="11.5" fill="#1e293b">• retard_jours (NUMERIC 6,2)</text>
+    <text x="616" y="624" font-size="11.5" fill="#1e293b">• delai_livraison_jours (NUMERIC 8,2)</text>
+    <text x="616" y="642" font-size="11.5" fill="#1e293b">• retard_jours (NUMERIC 8,2)</text>
     <text x="616" y="660" font-size="11.5" fill="#1e293b">• est_en_retard (SMALLINT 0/1)</text>
     <text x="616" y="678" font-size="11.5" fill="#1e293b">• note_client (SMALLINT 1..5)</text>
     <text x="616" y="696" font-size="11.5" fill="#1e293b">• meme_etat (SMALLINT 0/1)</text>
-    <text x="616" y="714" font-size="11.5" fill="#1e293b">• montant_paye_commande (NUMERIC 10,2)</text>
+    <text x="616" y="714" font-size="11.5" fill="#1e293b">• montant_paye_commande (NUMERIC 12,2)</text>
     <text x="616" y="744" font-size="10.5" fill="#475569">UNIQUE (order_id, order_item_id)</text>
   </g>
 

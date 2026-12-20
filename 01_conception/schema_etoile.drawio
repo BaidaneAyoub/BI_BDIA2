@@ -1,82 +1,82 @@
-<mxfile host="app.diagrams.net" modified="2026-12-20T16:35:00.000Z" agent="BI_BDIA2" version="24.7.17" type="device">
+<mxfile host="app.diagrams.net" modified="2026-12-20T18:30:00.000Z" agent="BI_BDIA2" version="24.7.17" type="device">
   <diagram id="olist-star-schema" name="Schéma en Étoile — Olist DW">
-    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1050" math="0" shadow="0">
+    <mxGraphModel dx="1600" dy="1140" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1140" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
 
         <!-- Title Banner -->
         <mxCell id="title" value="&lt;b style=&quot;font-size:18px&quot;&gt;Schéma en Étoile — Entrepôt de Données Olist (schéma dw)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#475569&quot;&gt;Grain : 1 ligne par article commandé (order_id, order_item_id) • Role-playing : dim_date (3 rôles) &amp;amp; dim_geographie (2 rôles)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#0f172a;align=center;verticalAlign=middle;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="340" y="20" width="920" height="60" as="geometry" />
-        </mxCell>
-
-        <!-- FACT TABLE (CENTER) -->
-        <mxCell id="fact_ventes" value="&lt;div style=&quot;background:#1e3a8a;color:#ffffff;padding:8px;font-weight:bold;font-size:14px;border-radius:4px 4px 0 0&quot;&gt;dw.fact_ventes (TABLE DE FAITS)&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:8px 10px;font-size:11.5px;line-height:1.45&quot;&gt;&lt;b&gt;PK&lt;/b&gt; vente_sk (BIGSERIAL)&lt;br&gt;&lt;hr style=&quot;border:none;border-top:1px solid #bfdbfe;margin:4px 0&quot;&gt;&lt;b&gt;FK&lt;/b&gt; date_achat_sk → dim_date&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; date_livraison_sk → dim_date&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; date_estimee_sk → dim_date&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; client_sk → dim_client&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; vendeur_sk → dim_vendeur&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; produit_sk → dim_produit&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; geo_client_sk → dim_geographie&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; geo_vendeur_sk → dim_geographie&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; statut_sk → dim_statut&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; paiement_sk → dim_paiement&lt;br&gt;&lt;hr style=&quot;border:none;border-top:1px solid #bfdbfe;margin:4px 0&quot;&gt;&lt;i&gt;Clés dégénérées :&lt;/i&gt;&lt;br&gt;• order_id (VARCHAR)&lt;br&gt;• order_item_id (INT)&lt;br&gt;&lt;hr style=&quot;border:none;border-top:1px solid #bfdbfe;margin:4px 0&quot;&gt;&lt;i&gt;Mesures Additives :&lt;/i&gt;&lt;br&gt;• prix (NUMERIC 10,2)&lt;br&gt;• frais_port (NUMERIC 10,2)&lt;br&gt;• montant_ligne (NUMERIC 10,2)&lt;br&gt;• quantite (SMALLINT = 1)&lt;br&gt;&lt;i&gt;Mesures Non-Additives / Commande :&lt;/i&gt;&lt;br&gt;• delai_livraison_jours (NUMERIC 6,2)&lt;br&gt;• retard_jours (NUMERIC 6,2)&lt;br&gt;• est_en_retard (SMALLINT 0/1)&lt;br&gt;• note_client (SMALLINT 1..5)&lt;br&gt;• meme_etat (SMALLINT 0/1)&lt;br&gt;• montant_paye_commande (NUMERIC 10,2)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;strokeWidth=2.5;verticalAlign=top;spacing=0;arcSize=4;" vertex="1" parent="1">
-          <mxGeometry x="610" y="275" width="360" height="475" as="geometry" />
+          <mxGeometry x="340" y="18" width="920" height="60" as="geometry" />
         </mxCell>
 
         <!-- DIM_DATE (TOP CENTER) -->
-        <mxCell id="dim_date" value="&lt;div style=&quot;background:#0369a1;color:#ffffff;padding:6px;font-weight:bold;font-size:13px&quot;&gt;dw.dim_date (Role-Playing ×3)&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:6px 10px;font-size:11px;line-height:1.4&quot;&gt;&lt;b&gt;PK&lt;/b&gt; date_sk (INT, YYYYMMDD / -1)&lt;br&gt;• date_complete (DATE)&lt;br&gt;• annee, trimestre, mois (INT)&lt;br&gt;• nom_mois (VARCHAR)&lt;br&gt;• annee_mois (CHAR 7)&lt;br&gt;• semaine, jour, jour_semaine&lt;br&gt;• nom_jour, est_weekend (BOOL)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f9ff;strokeColor=#0284c7;strokeWidth=1.8;verticalAlign=top;spacing=0;" vertex="1" parent="1">
-          <mxGeometry x="645" y="100" width="290" height="145" as="geometry" />
+        <mxCell id="dim_date" value="&lt;div style=&quot;background:#0369a1;color:#ffffff;padding:6px;font-weight:bold;font-size:13px&quot;&gt;dw.dim_date (Role-Playing ×3)&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:8px 10px;font-size:11px;line-height:1.45&quot;&gt;&lt;b&gt;PK&lt;/b&gt; date_sk (INT, YYYYMMDD / -1)&lt;br&gt;• date_complete (DATE)&lt;br&gt;• annee, trimestre, mois (INT)&lt;br&gt;• nom_mois (VARCHAR)&lt;br&gt;• annee_mois (CHAR 7)&lt;br&gt;• semaine, jour, jour_semaine&lt;br&gt;• nom_jour, est_weekend (BOOL)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f9ff;strokeColor=#0284c7;strokeWidth=1.8;verticalAlign=top;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="640" y="96" width="300" height="165" as="geometry" />
+        </mxCell>
+
+        <!-- FACT TABLE (CENTER) -->
+        <mxCell id="fact_ventes" value="&lt;div style=&quot;background:#1e3a8a;color:#ffffff;padding:8px;font-weight:bold;font-size:14px;border-radius:4px 4px 0 0&quot;&gt;dw.fact_ventes (TABLE DE FAITS)&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:8px 12px;font-size:11.5px;line-height:1.45&quot;&gt;&lt;b&gt;PK&lt;/b&gt; vente_sk (BIGSERIAL)&lt;br&gt;&lt;hr style=&quot;border:none;border-top:1px solid #bfdbfe;margin:5px 0&quot;&gt;&lt;b&gt;FK&lt;/b&gt; date_achat_sk → dim_date&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; date_livraison_sk → dim_date&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; date_estimee_sk → dim_date&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; client_sk → dim_client&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; vendeur_sk → dim_vendeur&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; produit_sk → dim_produit&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; geo_client_sk → dim_geographie&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; geo_vendeur_sk → dim_geographie&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; statut_sk → dim_statut&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; paiement_sk → dim_paiement&lt;br&gt;&lt;hr style=&quot;border:none;border-top:1px solid #bfdbfe;margin:5px 0&quot;&gt;&lt;i&gt;Clés dégénérées :&lt;/i&gt;&lt;br&gt;• order_id (VARCHAR)&lt;br&gt;• order_item_id (INT)&lt;br&gt;&lt;hr style=&quot;border:none;border-top:1px solid #bfdbfe;margin:5px 0&quot;&gt;&lt;i&gt;Mesures Additives :&lt;/i&gt;&lt;br&gt;• prix (NUMERIC 10,2)&lt;br&gt;• frais_port (NUMERIC 10,2)&lt;br&gt;• montant_ligne (NUMERIC 12,2)&lt;br&gt;• quantite (SMALLINT = 1)&lt;br&gt;&lt;hr style=&quot;border:none;border-top:1px solid #bfdbfe;margin:5px 0&quot;&gt;&lt;i&gt;Mesures Non-Additives / Commande :&lt;/i&gt;&lt;br&gt;• delai_livraison_jours (NUMERIC 8,2)&lt;br&gt;• retard_jours (NUMERIC 8,2)&lt;br&gt;• est_en_retard (SMALLINT 0/1)&lt;br&gt;• note_client (SMALLINT 1..5)&lt;br&gt;• meme_etat (SMALLINT 0/1)&lt;br&gt;• montant_paye_commande (NUMERIC 12,2)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;strokeWidth=2.5;verticalAlign=top;spacing=0;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="605" y="320" width="370" height="575" as="geometry" />
         </mxCell>
 
         <!-- DIM_CLIENT (TOP LEFT) -->
-        <mxCell id="dim_client" value="&lt;div style=&quot;background:#0f766e;color:#ffffff;padding:6px;font-weight:bold;font-size:13px&quot;&gt;dw.dim_client&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:6px 10px;font-size:11px;line-height:1.45&quot;&gt;&lt;b&gt;PK&lt;/b&gt; client_sk (SERIAL)&lt;br&gt;&lt;b&gt;BK&lt;/b&gt; customer_unique_id (UNIQUE)&lt;br&gt;• zip_code_prefix (VARCHAR)&lt;br&gt;• ville_client (VARCHAR)&lt;br&gt;• etat_client (CHAR 2)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdfa;strokeColor=#0d9488;strokeWidth=1.8;verticalAlign=top;spacing=0;" vertex="1" parent="1">
-          <mxGeometry x="90" y="130" width="270" height="125" as="geometry" />
+        <mxCell id="dim_client" value="&lt;div style=&quot;background:#0f766e;color:#ffffff;padding:6px;font-weight:bold;font-size:13px&quot;&gt;dw.dim_client&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:8px 10px;font-size:11px;line-height:1.5&quot;&gt;&lt;b&gt;PK&lt;/b&gt; client_sk (SERIAL)&lt;br&gt;&lt;b&gt;BK&lt;/b&gt; customer_unique_id (UNIQUE)&lt;br&gt;• zip_code_prefix (VARCHAR 10)&lt;br&gt;• ville_client (VARCHAR)&lt;br&gt;• etat_client (CHAR 2)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdfa;strokeColor=#0d9488;strokeWidth=1.8;verticalAlign=top;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="150" width="280" height="145" as="geometry" />
         </mxCell>
 
         <!-- DIM_GEOG (MIDDLE LEFT) -->
-        <mxCell id="dim_geographie" value="&lt;div style=&quot;background:#0f766e;color:#ffffff;padding:6px;font-weight:bold;font-size:13px&quot;&gt;dw.dim_geographie (Role-Playing ×2)&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:6px 10px;font-size:11px;line-height:1.45&quot;&gt;&lt;b&gt;PK&lt;/b&gt; geo_sk (SERIAL)&lt;br&gt;• zip_code_prefix (VARCHAR)&lt;br&gt;• ville (VARCHAR)&lt;br&gt;• etat (CHAR 2)&lt;br&gt;• nom_etat (VARCHAR)&lt;br&gt;• region_bresil (VARCHAR)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdfa;strokeColor=#0d9488;strokeWidth=1.8;verticalAlign=top;spacing=0;" vertex="1" parent="1">
-          <mxGeometry x="90" y="340" width="270" height="140" as="geometry" />
+        <mxCell id="dim_geographie" value="&lt;div style=&quot;background:#0f766e;color:#ffffff;padding:6px;font-weight:bold;font-size:13px&quot;&gt;dw.dim_geographie (Role-Playing ×2)&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:8px 10px;font-size:11px;line-height:1.5&quot;&gt;&lt;b&gt;PK&lt;/b&gt; geo_sk (SERIAL)&lt;br&gt;• zip_code_prefix (VARCHAR 10)&lt;br&gt;• ville (VARCHAR)&lt;br&gt;• etat (CHAR 2)&lt;br&gt;• nom_etat (VARCHAR)&lt;br&gt;• region_bresil (VARCHAR)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdfa;strokeColor=#0d9488;strokeWidth=1.8;verticalAlign=top;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="420" width="280" height="165" as="geometry" />
         </mxCell>
 
         <!-- DIM_VENDEUR (BOTTOM LEFT) -->
-        <mxCell id="dim_vendeur" value="&lt;div style=&quot;background:#0f766e;color:#ffffff;padding:6px;font-weight:bold;font-size:13px&quot;&gt;dw.dim_vendeur&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:6px 10px;font-size:11px;line-height:1.45&quot;&gt;&lt;b&gt;PK&lt;/b&gt; vendeur_sk (SERIAL)&lt;br&gt;&lt;b&gt;BK&lt;/b&gt; seller_id (UNIQUE)&lt;br&gt;• zip_code_prefix (VARCHAR)&lt;br&gt;• ville_vendeur (VARCHAR)&lt;br&gt;• etat_vendeur (CHAR 2)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdfa;strokeColor=#0d9488;strokeWidth=1.8;verticalAlign=top;spacing=0;" vertex="1" parent="1">
-          <mxGeometry x="90" y="575" width="270" height="125" as="geometry" />
+        <mxCell id="dim_vendeur" value="&lt;div style=&quot;background:#0f766e;color:#ffffff;padding:6px;font-weight:bold;font-size:13px&quot;&gt;dw.dim_vendeur&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:8px 10px;font-size:11px;line-height:1.5&quot;&gt;&lt;b&gt;PK&lt;/b&gt; vendeur_sk (SERIAL)&lt;br&gt;&lt;b&gt;BK&lt;/b&gt; seller_id (UNIQUE)&lt;br&gt;• zip_code_prefix (VARCHAR 10)&lt;br&gt;• ville_vendeur (VARCHAR)&lt;br&gt;• etat_vendeur (CHAR 2)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdfa;strokeColor=#0d9488;strokeWidth=1.8;verticalAlign=top;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="695" width="280" height="145" as="geometry" />
         </mxCell>
 
         <!-- DIM_PRODUIT (TOP RIGHT) -->
-        <mxCell id="dim_produit" value="&lt;div style=&quot;background:#b45309;color:#ffffff;padding:6px;font-weight:bold;font-size:13px&quot;&gt;dw.dim_produit&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:6px 10px;font-size:11px;line-height:1.4&quot;&gt;&lt;b&gt;PK&lt;/b&gt; produit_sk (SERIAL)&lt;br&gt;&lt;b&gt;BK&lt;/b&gt; product_id (UNIQUE)&lt;br&gt;• categorie_pt (VARCHAR)&lt;br&gt;• categorie_en (VARCHAR)&lt;br&gt;• poids_g, volume_cm3 (NUMERIC)&lt;br&gt;• longueur_cm, hauteur_cm, largeur_cm&lt;br&gt;• nb_photos (INT)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;strokeWidth=1.8;verticalAlign=top;spacing=0;" vertex="1" parent="1">
-          <mxGeometry x="1200" y="130" width="290" height="150" as="geometry" />
+        <mxCell id="dim_produit" value="&lt;div style=&quot;background:#b45309;color:#ffffff;padding:6px;font-weight:bold;font-size:13px&quot;&gt;dw.dim_produit&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:8px 10px;font-size:11px;line-height:1.45&quot;&gt;&lt;b&gt;PK&lt;/b&gt; produit_sk (SERIAL)&lt;br&gt;&lt;b&gt;BK&lt;/b&gt; product_id (UNIQUE)&lt;br&gt;• categorie_pt (VARCHAR)&lt;br&gt;• categorie_en (VARCHAR)&lt;br&gt;• poids_g, volume_cm3 (NUMERIC)&lt;br&gt;• longueur_cm, hauteur_cm, largeur_cm&lt;br&gt;• nb_photos (INT)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;strokeWidth=1.8;verticalAlign=top;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="150" width="300" height="175" as="geometry" />
         </mxCell>
 
         <!-- DIM_STATUT (MIDDLE RIGHT) -->
-        <mxCell id="dim_statut" value="&lt;div style=&quot;background:#b45309;color:#ffffff;padding:6px;font-weight:bold;font-size:13px&quot;&gt;dw.dim_statut&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:6px 10px;font-size:11px;line-height:1.45&quot;&gt;&lt;b&gt;PK&lt;/b&gt; statut_sk (SERIAL)&lt;br&gt;&lt;b&gt;BK&lt;/b&gt; order_status (UNIQUE)&lt;br&gt;• libelle_fr (VARCHAR)&lt;br&gt;• est_livree (BOOLEAN)&lt;br&gt;• est_annulee (BOOLEAN)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;strokeWidth=1.8;verticalAlign=top;spacing=0;" vertex="1" parent="1">
-          <mxGeometry x="1200" y="360" width="290" height="125" as="geometry" />
+        <mxCell id="dim_statut" value="&lt;div style=&quot;background:#b45309;color:#ffffff;padding:6px;font-weight:bold;font-size:13px&quot;&gt;dw.dim_statut&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:8px 10px;font-size:11px;line-height:1.5&quot;&gt;&lt;b&gt;PK&lt;/b&gt; statut_sk (SERIAL)&lt;br&gt;&lt;b&gt;BK&lt;/b&gt; order_status (UNIQUE)&lt;br&gt;• libelle_fr (VARCHAR)&lt;br&gt;• est_livree (BOOLEAN)&lt;br&gt;• est_annulee (BOOLEAN)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;strokeWidth=1.8;verticalAlign=top;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="435" width="300" height="145" as="geometry" />
         </mxCell>
 
         <!-- DIM_PAIEMENT (BOTTOM RIGHT) -->
-        <mxCell id="dim_paiement" value="&lt;div style=&quot;background:#b45309;color:#ffffff;padding:6px;font-weight:bold;font-size:13px&quot;&gt;dw.dim_paiement&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:6px 10px;font-size:11px;line-height:1.45&quot;&gt;&lt;b&gt;PK&lt;/b&gt; paiement_sk (SERIAL)&lt;br&gt;• mode_paiement_principal (VARCHAR)&lt;br&gt;• nb_echeances_max (INT)&lt;br&gt;• est_multi_paiement (BOOLEAN)&lt;br&gt;&lt;i&gt;(Utilisé par le Défi IA &amp;amp; Ventes)&lt;/i&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;strokeWidth=1.8;verticalAlign=top;spacing=0;" vertex="1" parent="1">
-          <mxGeometry x="1200" y="565" width="290" height="130" as="geometry" />
+        <mxCell id="dim_paiement" value="&lt;div style=&quot;background:#b45309;color:#ffffff;padding:6px;font-weight:bold;font-size:13px&quot;&gt;dw.dim_paiement&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:8px 10px;font-size:11px;line-height:1.5&quot;&gt;&lt;b&gt;PK&lt;/b&gt; paiement_sk (SERIAL)&lt;br&gt;• mode_paiement_principal (VARCHAR)&lt;br&gt;• nb_echeances_max (INT)&lt;br&gt;• est_multi_paiement (BOOLEAN)&lt;br&gt;&lt;i&gt;(Utilisé par le Défi IA &amp;amp; Ventes)&lt;/i&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;strokeWidth=1.8;verticalAlign=top;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="690" width="300" height="150" as="geometry" />
         </mxCell>
 
         <!-- SCORE MECONTENTEMENT (BOTTOM CENTER - IA LOOP) -->
-        <mxCell id="score_ia" value="&lt;div style=&quot;background:#6d28d9;color:#ffffff;padding:6px;font-weight:bold;font-size:13px&quot;&gt;dw.score_mecontentement (Réintégration IA)&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:6px 10px;font-size:11px;line-height:1.45&quot;&gt;&lt;b&gt;PK&lt;/b&gt; order_id (VARCHAR) — lié à fact_ventes.order_id&lt;br&gt;• probabilite (NUMERIC 5,4 ∈ [0,1])&lt;br&gt;• classe_predite (SMALLINT ∈ {0,1})&lt;br&gt;• date_calcul (TIMESTAMP)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f3ff;strokeColor=#7c3aed;strokeWidth=1.8;verticalAlign=top;spacing=0;" vertex="1" parent="1">
-          <mxGeometry x="615" y="830" width="350" height="115" as="geometry" />
+        <mxCell id="score_ia" value="&lt;div style=&quot;background:#6d28d9;color:#ffffff;padding:6px;font-weight:bold;font-size:13px&quot;&gt;dw.score_mecontentement (Réintégration IA)&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:8px 10px;font-size:11px;line-height:1.5&quot;&gt;&lt;b&gt;PK&lt;/b&gt; order_id (VARCHAR) — lié à fact_ventes.order_id&lt;br&gt;• probabilite (NUMERIC 5,4 ∈ [0,1])&lt;br&gt;• classe_predite (SMALLINT ∈ {0,1})&lt;br&gt;• date_calcul (TIMESTAMP)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f3ff;strokeColor=#7c3aed;strokeWidth=1.8;verticalAlign=top;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="610" y="975" width="360" height="135" as="geometry" />
         </mxCell>
 
-        <!-- EDGES (1..N relationships) -->
+        <!-- EDGES (N:1 relationships) -->
         <mxCell id="e_date_achat" value="date_achat_sk (N:1)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=1.6;endArrow=classic;fontSize=10;fontColor=#0369a1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="fact_ventes" target="dim_date">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="680" y="260" />
-              <mxPoint x="680" y="260" />
+              <mxPoint x="680" y="290" />
+              <mxPoint x="680" y="290" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e_date_liv" value="date_livraison_sk" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=1.6;endArrow=classic;fontSize=10;fontColor=#0369a1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="fact_ventes" target="dim_date">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="790" y="260" />
-              <mxPoint x="790" y="260" />
+              <mxPoint x="790" y="290" />
+              <mxPoint x="790" y="290" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e_date_est" value="date_estimee_sk" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=1.6;endArrow=classic;fontSize=10;fontColor=#0369a1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="fact_ventes" target="dim_date">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="900" y="260" />
-              <mxPoint x="900" y="260" />
+              <mxPoint x="900" y="290" />
+              <mxPoint x="900" y="290" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -88,16 +88,16 @@
         <mxCell id="e_geo_client" value="geo_client_sk (N:1)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0d9488;strokeWidth=1.6;endArrow=classic;fontSize=10;fontColor=#0f766e;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="fact_ventes" target="dim_geographie">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="490" y="425" />
-              <mxPoint x="490" y="390" />
+              <mxPoint x="485" y="480" />
+              <mxPoint x="485" y="475" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e_geo_vendeur" value="geo_vendeur_sk (N:1)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0d9488;strokeWidth=1.6;dashed=1;endArrow=classic;fontSize=10;fontColor=#0f766e;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="fact_ventes" target="dim_geographie">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="490" y="465" />
-              <mxPoint x="490" y="440" />
+              <mxPoint x="485" y="535" />
+              <mxPoint x="485" y="530" />
             </Array>
           </mxGeometry>
         </mxCell>
