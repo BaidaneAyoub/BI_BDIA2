@@ -1,55 +1,37 @@
-"""
-04_ml_defi/write_scores_to_dw.py — Responsable : Membre 4 (Data Scientist)
-Objectif : Écrire les prédictions du meilleur modèle dans dw.score_mecontentement
-           (order_id, probabilite, classe_predite, date_calcul).
-"""
-
-import os
-from datetime import datetime
+"""Publier les scores d’un des trois modèles sauvegardés."""
+import argparse
 import pandas as pd
-from sqlalchemy import create_engine
+
+from modeles import NAMES, load_scores
+from pipeline_ml import extract, get_engine, split
 
 
-def get_engine():
-    db_url = os.getenv(
-        "DATABASE_URL",
-        "postgresql+psycopg2://postgres:postgres@localhost:5432/olist_bi",
-    )
-    return create_engine(db_url)
-
-
-def write_scores(df_scores: pd.DataFrame) -> None:
-    """
-    df_scores doit contenir :
-      - order_id (str)
-      - probabilite (float entre 0 et 1)
-      - classe_predite (int 0 ou 1)
-    """
-    required_cols = {"order_id", "probabilite", "classe_predite"}
-    missing = required_cols - set(df_scores.columns)
-    if missing:
-        raise ValueError(f"Colonnes manquantes : {missing}")
-
-    df_out = df_scores[["order_id", "probabilite", "classe_predite"]].copy()
-    df_out["date_calcul"] = datetime.now()
-
-    # Assertions qualité avant écriture
-    assert df_out["probabilite"].between(0, 1).all(), "Probabilités hors [0, 1]"
-    assert df_out["classe_predite"].isin([0, 1]).all(), "Classes hors {0, 1}"
-    assert df_out["order_id"].notna().all(), "order_id contient des NULL"
-
-    engine = get_engine()
+def write_scores(df_scores: pd.DataFrame, engine=None) -> None:
+    scores = df_scores[["order_id", "probabilite", "classe_predite"]]
+    if (scores.empty or scores.isna().any().any() or not scores.order_id.is_unique
+            or not scores.probabilite.between(0, 1).all()
+            or not scores.classe_predite.isin([0, 1]).all()):
+        raise ValueError("Lot vide, incomplet, dupliqué ou hors limites.")
+    engine = engine if engine is not None else get_engine()
+    # Une erreur annule le remplacement entier. date_calcul est fourni par PostgreSQL.
     with engine.begin() as conn:
-        conn.exec_driver_sql("TRUNCATE TABLE dw.score_mecontentement;")
-        df_out.to_sql(
-            "score_mecontentement",
-            con=conn,
-            schema="dw",
-            if_exists="append",
-            index=False,
-        )
-    print(f"[OK] {len(df_out)} scores écrits dans dw.score_mecontentement.")
+        conn.exec_driver_sql("TRUNCATE TABLE dw.score_mecontentement")
+        scores.to_sql("score_mecontentement", con=conn, schema="dw", if_exists="append",
+                      index=False, chunksize=2000)
+        count = conn.exec_driver_sql("SELECT count(*) FROM dw.score_mecontentement").scalar_one()
+        if count != len(scores):
+            raise RuntimeError("Nombre de scores incohérent.")
+    print(f"[OK] {count} scores écrits dans dw.score_mecontentement.")
 
 
 if __name__ == "__main__":
-    print("TODO [Membre 4] : charger les prédictions depuis le modèle puis appeler write_scores(df_scores).")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", choices=NAMES, default="decision_tree")
+    parser.add_argument("--check", action="store_true", help="Calculer sans écrire dans le DW")
+    args = parser.parse_args()
+    engine = get_engine()
+    _, _, _, recent = split(extract(engine))
+    scores = load_scores(args.model, recent)
+    print(f"{args.model} · {len(scores)} commandes · {scores.classe_predite.sum()} alertes")
+    if not args.check:
+        write_scores(scores, engine)
