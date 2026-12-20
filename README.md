@@ -37,7 +37,7 @@ Kaggle CSV (8 fichiers)
 └──────────────┬───────────────┘
                ▼
 ┌──────────────────────────────┐
-│  PostgreSQL — Schéma dw      │  Schéma en étoile (fact_ventes + 6 dimensions)
+│  PostgreSQL — Schéma dw      │  Schéma en étoile (fact_ventes + 7 dimensions)
 └───────┬──────────────┬───────┘
         │              │
         ▼              ▼
@@ -56,8 +56,10 @@ BI_BDIA2/
 ├── 01_conception/            # Schéma en étoile (draw.io) et justification de la modélisation
 ├── 02_sql/                   # Scripts SQL rejouables dans l'ordre sur une base neuve
 │   ├── creation.sql          # Création des schémas src, staging, dw et des tables
+│   ├── import_src.sql        # Import transactionnel des huit CSV avec psql
 │   ├── audit_qualite.sql     # Requêtes d'audit qualité des données brutes
 │   ├── etl.sql               # Transformation, chargement du DW, rejets et réconciliation
+│   ├── tests_m2.sql          # Contrôles du chargement sur le jeu Olist complet
 │   └── analyse.sql           # Requêtes analytiques (Ventes, Livraison, Satisfaction, Vendeurs)
 ├── 03_dashboard/             # Fichier Power BI (.pbix) et captures des pages
 ├── 04_ml_defi/               # Extraction SQL, Notebook Jupyter ML et script de scoring vers dw
@@ -70,15 +72,26 @@ BI_BDIA2/
 ## Installation et Exécution
 
 ### 1. Données sources
-Télécharger le dataset [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) sur Kaggle et placer les 8 fichiers `.csv` dans `data/raw/`.
+Télécharger [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) et extraire les CSV dans `data/raw/`, sauf `olist_geolocation_dataset.csv`. Les adresses des clients et des vendeurs suffisent pour la dimension géographique. Conserver les noms d'origine et les fichiers en local.
 
 ### 2. Base PostgreSQL (scripts rejouables dans l'ordre)
+Depuis la racine du dépôt, utiliser **une base neuve dédiée**. `creation.sql` supprime et recrée les schémas `src`, `staging` et `dw`, y compris les scores ML. Arrêter en cas d'erreur de création de la base. Sous Windows, ajouter le répertoire `bin` de PostgreSQL au PATH de la session et définir `$env:PGCLIENTENCODING = 'UTF8'` dans PowerShell.
+
 ```bash
 createdb -U postgres olist_bi
-psql -U postgres -d olist_bi -f 02_sql/creation.sql
-# Importer les 8 CSV dans le schéma src
-psql -U postgres -d olist_bi -f 02_sql/etl.sql
-psql -U postgres -d olist_bi -f 02_sql/analyse.sql
+psql -X -v ON_ERROR_STOP=1 -U postgres -d olist_bi -f 02_sql/creation.sql -f 02_sql/import_src.sql -f 02_sql/audit_qualite.sql -f 02_sql/etl.sql -f 02_sql/tests_m2.sql
+psql -X -v ON_ERROR_STOP=1 -U postgres -d olist_bi -f 02_sql/analyse.sql
+```
+
+Pour rejouer uniquement les transformations, exécuter `etl.sql` puis `tests_m2.sql` sur les sources déjà importées et auditées. L'ETL recharge les tables intermédiaires et les ventes dans une transaction. Il conserve les scores et l'audit. Si les sources changent, rejouer aussi l'import et l'audit, puis recalculer les scores. Les volumes de contrôle correspondent à la version Kaggle du projet.
+
+`SELECT * FROM staging.reconciliation;` restitue les preuves de chargement. Les écarts attendus sont de **0 article et 0,00 R$**. Pour les indicateurs de livraison, d'avis et de paiement, regrouper par `order_id` avant de calculer les agrégats afin de compter chaque commande une seule fois.
+
+Si une sauvegarde locale `data/olist_bi_m2.backup` est disponible, elle contient déjà les sources, l'audit et l'entrepôt chargé. Pour la restaurer dans **une autre base vide** avec PostgreSQL 16 ou 18, créer d'abord `olist_bi_m2` puis exécuter les deux commandes suivantes. Les sauvegardes et les CSV sont exclus de Git.
+
+```bash
+pg_restore -U postgres -d olist_bi_m2 --exit-on-error --no-owner --no-acl data/olist_bi_m2.backup
+psql -X -v ON_ERROR_STOP=1 -U postgres -d olist_bi_m2 -f 02_sql/tests_m2.sql
 ```
 
 ### 3. Pipeline Machine Learning (Défi IA)

@@ -1,6 +1,7 @@
 # Données brutes Kaggle (lourdes)
 data/raw/*.csv
 data/raw/*.zip
+data/*.backup
 
 # Fichiers sensibles & environnement
 .env
