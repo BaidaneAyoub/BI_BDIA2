@@ -103,15 +103,25 @@ def extract(engine):
     return enrich(data, timing, context, items)
 
 
-def split(data):
+def eligible_orders(data):
     # Sans avis, une commande peut être scorée mais pas évaluée.
-    eligible = data.loc[data.date_livraison.notna() & ~data.deja_notee.eq(True)]
+    already_rated = data.deja_notee.eq(True).fillna(False)
+    return data.loc[data.date_livraison.notna() & ~already_rated]
+
+
+def scoring_orders(data):
+    """Sélectionner les livraisons à scorer sans exiger de notes ni de jeu d'entraînement."""
+    return eligible_orders(data.loc[data.date_livraison >= TEST])
+
+
+def split(data):
+    eligible = eligible_orders(data)
     date = eligible.date_livraison
     known = eligible.mecontent.notna()
     train = eligible[known & (date < VALIDATION) & (eligible.derniere_reponse < VALIDATION)]
     valid = eligible[known & (date >= VALIDATION) & (date < TEST)
                      & (eligible.derniere_reponse < TEST)]
-    recent = eligible[date >= TEST]
+    recent = scoring_orders(data)
     test = recent[recent.mecontent.notna()]
     for part in (train, valid, test):
         if part.mecontent.nunique() != 2:

@@ -3,15 +3,20 @@ import argparse
 import pandas as pd
 
 from modeles import NAMES, load_scores
-from pipeline_ml import extract, get_engine, split
+from pipeline_ml import extract, get_engine, scoring_orders
 
 
-def write_scores(df_scores: pd.DataFrame, engine=None) -> None:
+def validate_scores(df_scores: pd.DataFrame) -> pd.DataFrame:
     scores = df_scores[["order_id", "probabilite", "classe_predite"]]
     if (scores.empty or scores.isna().any().any() or not scores.order_id.is_unique
             or not scores.probabilite.between(0, 1).all()
             or not scores.classe_predite.isin([0, 1]).all()):
         raise ValueError("Lot vide, incomplet, dupliqué ou hors limites.")
+    return scores
+
+
+def write_scores(df_scores: pd.DataFrame, engine=None) -> None:
+    scores = validate_scores(df_scores)
     engine = engine if engine is not None else get_engine()
     # Une erreur annule le remplacement entier. date_calcul est fourni par PostgreSQL.
     with engine.begin() as conn:
@@ -30,8 +35,12 @@ if __name__ == "__main__":
     parser.add_argument("--check", action="store_true", help="Calculer sans écrire dans le DW")
     args = parser.parse_args()
     engine = get_engine()
-    _, _, _, recent = split(extract(engine))
+    recent = scoring_orders(extract(engine))
+    if recent.empty:
+        raise SystemExit("Aucune livraison admissible. Les scores existants sont conservés.")
     scores = load_scores(args.model, recent)
-    print(f"{args.model} · {len(scores)} commandes · {scores.classe_predite.sum()} alertes")
-    if not args.check:
+    if args.check:
+        validate_scores(scores)
+    else:
         write_scores(scores, engine)
+    print(f"{args.model} · {len(scores)} commandes · {scores.classe_predite.sum()} alertes")

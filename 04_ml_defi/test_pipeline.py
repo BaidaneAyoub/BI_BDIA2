@@ -3,8 +3,8 @@ import unittest
 
 import pandas as pd
 
-from pipeline_ml import FEATURES, choose_threshold, prior_risk, split
-from write_scores_to_dw import write_scores
+from pipeline_ml import FEATURES, choose_threshold, prior_risk, scoring_orders, split
+from write_scores_to_dw import validate_scores, write_scores
 
 
 class PipelineTests(unittest.TestCase):
@@ -30,6 +30,14 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(list(test.index), [4, 5])
         self.assertEqual(list(recent.index), [4, 5, 10])
         self.assertTrue(set(FEATURES).isdisjoint(data.columns))
+
+    def test_scoring_without_training_data_or_labels(self):
+        data = pd.DataFrame({
+            "date_livraison": pd.to_datetime(["2018-06-30", "2018-07-01", "2018-07-02",
+                                              "2018-07-03", None]),
+            "deja_notee": pd.array([False, False, True, None, False], dtype="boolean"),
+        })
+        self.assertEqual(list(scoring_orders(data).index), [1, 3])
 
     def test_prior_reviews_only(self):
         # Deux articles du même vendeur, une réponse antidatée, une à la
@@ -77,3 +85,5 @@ class PipelineTests(unittest.TestCase):
                       [("a", .1, 2)], [("a", None, 1)]):
             with self.subTest(batch=batch), self.assertRaises(ValueError):
                 write_scores(pd.DataFrame(batch, columns=cols), engine=object())
+            with self.subTest(check=batch), self.assertRaises(ValueError):
+                validate_scores(pd.DataFrame(batch, columns=cols))
