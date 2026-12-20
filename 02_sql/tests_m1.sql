@@ -162,15 +162,18 @@ INSERT INTO src.olist_products_dataset VALUES
 INSERT INTO src.olist_orders_dataset VALUES
     ('o1', 'c1', 'delivered', '2018-01-10 10:00:00', '2018-01-10 11:00:00', '2018-01-11 10:00:00', '2018-01-15 10:00:00', '2018-01-20 00:00:00'),
     ('o2', 'c2', 'canceled',  '2018-02-01 10:00:00', NULL,                  NULL,                  NULL,                  '2018-02-15 00:00:00'), -- sans date livraison & sans item
-    ('o3', 'c3', 'delivered', '2018-03-01 10:00:00', '2018-03-01 12:00:00', '2018-03-02 10:00:00', NULL,                  '2018-03-10 00:00:00'); -- delivered sans date livraison
+    ('o3', 'c3', 'delivered', '2018-03-01 10:00:00', '2018-03-01 12:00:00', '2018-03-02 10:00:00', NULL,                  '2018-03-10 00:00:00'), -- delivered sans date livraison
+    ('o4', 'c1', 'delivered', '2018-04-01 10:00:00', '2018-04-01 11:00:00', '2018-04-02 10:00:00', '2018-04-05 10:00:00', '2018-04-10 00:00:00'); -- écart d'arrondi exact de 0.01 R$
 
 INSERT INTO src.olist_order_items_dataset VALUES
     ('o1', 1, 'p1', 's1', '2018-01-12 10:00:00', 100.00, 20.00),
-    ('o3', 1, 'p2', 's1', '2018-03-03 10:00:00',  50.00, 10.00);
+    ('o3', 1, 'p2', 's1', '2018-03-03 10:00:00',  50.00, 10.00),
+    ('o4', 1, 'p3', 's1', '2018-04-03 10:00:00', 100.00, 10.00);
 
 INSERT INTO src.olist_order_payments_dataset VALUES
     ('o1', 1, 'credit_card', 2, 120.00),
-    ('o3', 1, 'boleto',      1,  65.00); -- écart volontaire de 5.00 R$
+    ('o3', 1, 'boleto',      1,  65.00), -- écart réel de 5.00 R$ (> 0.01)
+    ('o4', 1, 'credit_card', 3, 110.01); -- micro-écart d'arrondi de 0.01 R$ (<= 0.01)
 
 INSERT INTO src.olist_order_reviews_dataset VALUES
     ('r1', 'o1', 4, NULL, 'Bien',   '2018-01-16 10:00:00', '2018-01-17 10:00:00'),
@@ -198,8 +201,11 @@ BEGIN
     SELECT nombre INTO v_val FROM staging.audit_qualite_resultats WHERE defaut = 'Commandes avec plusieurs avis clients';
     IF v_val <> 1 THEN RAISE EXCEPTION '[FAIL] T12.5: attendu 1, obtenu %', v_val; END IF;
 
+    SELECT nombre INTO v_val FROM staging.audit_qualite_resultats WHERE defaut = 'Commandes avec écart non nul |montant payé - (prix + port)| > 0';
+    IF v_val <> 2 THEN RAISE EXCEPTION '[FAIL] T12.6a: attendu 2, obtenu %', v_val; END IF;
+
     SELECT nombre INTO v_val FROM staging.audit_qualite_resultats WHERE defaut = 'Commandes avec écart |montant payé - (prix + port)| > 0,01';
-    IF v_val <> 1 THEN RAISE EXCEPTION '[FAIL] T12.6: attendu 1, obtenu %', v_val; END IF;
+    IF v_val <> 1 THEN RAISE EXCEPTION '[FAIL] T12.6b: attendu 1, obtenu %', v_val; END IF;
 
     SELECT nombre INTO v_val FROM staging.audit_qualite_resultats WHERE defaut = 'Commandes sans ligne d''article (order_items)';
     IF v_val <> 1 THEN RAISE EXCEPTION '[FAIL] T12.7: attendu 1, obtenu %', v_val; END IF;
@@ -207,7 +213,7 @@ BEGIN
     SELECT nombre INTO v_val FROM staging.audit_qualite_resultats WHERE defaut = 'Identifiants client multiples (customer_id vs customer_unique_id)';
     IF v_val <> 1 THEN RAISE EXCEPTION '[FAIL] T12.8: attendu 1, obtenu %', v_val; END IF;
 
-    RAISE NOTICE '[PASS] T12: Tous les 8 contrôles d''audit_qualite.sql retournent les comptes exacts attendus.';
+    RAISE NOTICE '[PASS] T12: Tous les 9 contrôles d''audit_qualite.sql retournent les comptes exacts attendus.';
 END $$;
 
 ROLLBACK; -- Nettoie automatiquement les données synthétiques de test
