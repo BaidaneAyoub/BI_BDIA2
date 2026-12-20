@@ -109,4 +109,9 @@ Ces cibles sont proposées, non des gains déjà observés. Ajouter les [capture
 ---
 
 ## 7. Conclusion *(Fin Page 8 — Équipe)*
-- `[TODO Équipe]` Bilan de la démarche décisionnelle de bout en bout (entrepôt réconcilié → tableau de bord → prédiction proactive réintégrée) et perspectives d'amélioration.
+
+Ce projet met en œuvre une chaîne décisionnelle complète et reproductible autour du jeu de données réel **Olist** : de la modélisation en étoile (`dw.fact_ventes` et sept dimensions *role-playing*) à un pipeline PostgreSQL idempotent et intégralement réconcilié (**112 650 articles**, **98 666 commandes**, **13 591 643,70 R$** de CA hors port avec **0,00 R$** d'écart), jusqu'à l'exploitation analytique SQL, au tableau de bord **Power BI** et à la boucle proactive **BI ↔ IA**.
+
+Les analyses montrent une forte croissance commerciale jusqu'en novembre 2017, un taux de retard global de **6,77 %** concentré sur certains États du Nordeste (jusqu'à **21,41 %** en Alagoas), une chute marquée de la satisfaction en cas de retard (**4,29/5** à temps contre **2,27/5** en retard, et **1,70/5** au-delà de 7 jours) ainsi que **7 vendeurs** nécessitant un suivi prioritaire. En réintégrant dans `dw.score_mecontentement` les scores prédictifs calculés dès la livraison (**13 819** livraisons récentes scorées hors apprentissage) pour alimenter la page **« Clients à risque »**, l'entrepôt passe du constat rétrospectif à l'action préventive du service client.
+
+**Perspectives :** intégrer le suivi transporteur en temps réel avant livraison pour alerter encore plus tôt, calibrer le seuil d'alerte selon le coût réel de contact du service client, et automatiser le rafraîchissement quotidien de l'ETL et du scoring.
