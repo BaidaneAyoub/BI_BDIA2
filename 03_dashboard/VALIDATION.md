@@ -1,0 +1,6 @@
+# Validation M3
+
+- Référence : exécution préalable sur les huit CSV Olist réels avec PostgreSQL 19/PGlite : neuf analyses SQL exécutées ; 8 contrôles M2 et 5 contrôles M3 réussis. L'archive locale professionnelle a de nouveau passé les contrôles de données, de clés et de report : 4 pages, 59 visuels, 13 relations et champs référencés valides.
+- Compatibilité avec main (0bd5609) : creation.sql et les vues de rôle sont identiques à la version testée ; les modifications ultérieures de M2 concernent le rejeu/import et l'audit, pas le corps de transformation des faits. Aucun fichier M1/M2/M4 n'est remplacé. Le modèle lit les mêmes 12 requêtes PostgreSQL et les colonnes publiées par M4 (order_id, probabilite, classe_predite).
+- Le PBIP de remise utilise uniquement PostgreSQL, sans données fictives ni instantanés. Les mesures, relations et visuels sont conservés ; la source active indique OLIST · PostgreSQL. Les paramètres Serveur et Base sont modifiables.
+- Limites : la nouvelle version complète n'a pas été exécutée dans Power BI Desktop ni contre une instance PostgreSQL Windows avec les scores M4 chargés. La validation de référence ne garantit pas le rendu natif ni les nouveaux résultats M4. Exécuter les tests SQL et vérifier le rendu après actualisation ; sauvegarder le PBIX et les captures natives. Aucun score fictif n'est présenté comme résultat.

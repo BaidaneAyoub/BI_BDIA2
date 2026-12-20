@@ -130,7 +130,5 @@ python 04_ml_defi/write_scores_to_dw.py
 ```
 
 ### 4. Tableau de bord
-1. Compléter [les analyses SQL](02_sql/analyse.sql) et les exécuter avec `psql -X -v ON_ERROR_STOP=1 -U postgres -d olist_bi -f 02_sql/analyse.sql` dans la même session PowerShell.
-2. Dans Power BI Desktop, choisir **Obtenir des données → Base de données PostgreSQL**. Saisir `localhost:5432` (adapter le port) et `olist_bi`, choisir **Importer** et utiliser les identifiants PostgreSQL locaux.
-3. Charger `dw.fact_ventes` et les dimensions de `dw`. Pour les dates et les lieux, les vues `v_dim_date_achat`, `v_dim_date_livraison`, `v_dim_date_estimee`, `v_dim_geo_client` et `v_dim_geo_vendeur` distinguent les rôles. Vérifier les relations plusieurs-à-un sur les clés `*_sk`.
-4. Créer le fichier `.pbix` dans [03_dashboard](03_dashboard/README.md). Les pages **Direction** et **Opérations** sont réalisables dès le chargement. La page **Clients à risque** attend les scores de M4 dans `dw.score_mecontentement`.
+Exécuter les analyses M3 : `psql -X -v ON_ERROR_STOP=1 -U postgres -d olist_bi -f 02_sql/analyse.sql -f 02_sql/tests_m3.sql`.
+Ouvrir ensuite [Olist.pbip](03_dashboard/Olist.pbip) dans Power BI Desktop, vérifier les paramètres PostgreSQL locaux et actualiser. Suivre le [guide M3](03_dashboard/README.md) pour les quatre pages, la connexion aux scores M4 et les livrables natifs PBIX/captures.

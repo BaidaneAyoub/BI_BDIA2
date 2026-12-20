@@ -28,3 +28,8 @@ Thumbs.db
 
 # Copies locales numérotées du fichier de répartition à la racine
 /repartition_equipe ([0-9]*).html
+
+**/.pbi/
+*.pbix.bak
+*.pbip.bak
+data/snapshot/
