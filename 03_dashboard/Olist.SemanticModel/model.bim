@@ -1,0 +1,1174 @@
+{
+  "name": "Olist",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "fr-FR",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "fr-FR",
+    "tables": [
+      {
+        "name": "Dates achat",
+        "columns": [
+          {
+            "name": "date_achat_sk",
+            "dataType": "int64",
+            "sourceColumn": "date_achat_sk",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "date_achat",
+            "dataType": "dateTime",
+            "sourceColumn": "date_achat",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "annee_achat",
+            "dataType": "int64",
+            "sourceColumn": "annee_achat",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "annee_mois_achat",
+            "dataType": "string",
+            "sourceColumn": "annee_mois_achat",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dates achat",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(Serveur, Base, [Query=\"SELECT date_achat_sk, date_achat, annee_achat, annee_mois_achat FROM dw.v_dim_date_achat\"]),",
+                "    Clean = Source,",
+                "    NonEmpty = Table.SelectRows(Clean, each Record.Field(_, \"date_achat_sk\") <> null),",
+                "    Types = Table.TransformColumnTypes(NonEmpty, {{\"date_achat_sk\", Int64.Type}, {\"date_achat\", type date}, {\"annee_achat\", Int64.Type}, {\"annee_mois_achat\", type text}}, \"en-US\")",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dates livraison",
+        "columns": [
+          {
+            "name": "date_livraison_sk",
+            "dataType": "int64",
+            "sourceColumn": "date_livraison_sk",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "date_livraison",
+            "dataType": "dateTime",
+            "sourceColumn": "date_livraison",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "annee_livraison",
+            "dataType": "int64",
+            "sourceColumn": "annee_livraison",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "annee_mois_livraison",
+            "dataType": "string",
+            "sourceColumn": "annee_mois_livraison",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dates livraison",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(Serveur, Base, [Query=\"SELECT date_livraison_sk, date_livraison, annee_livraison, annee_mois_livraison FROM dw.v_dim_date_livraison\"]),",
+                "    Clean = Source,",
+                "    NonEmpty = Table.SelectRows(Clean, each Record.Field(_, \"date_livraison_sk\") <> null),",
+                "    Types = Table.TransformColumnTypes(NonEmpty, {{\"date_livraison_sk\", Int64.Type}, {\"date_livraison\", type date}, {\"annee_livraison\", Int64.Type}, {\"annee_mois_livraison\", type text}}, \"en-US\")",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dates estimées",
+        "columns": [
+          {
+            "name": "date_estimee_sk",
+            "dataType": "int64",
+            "sourceColumn": "date_estimee_sk",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "date_estimee",
+            "dataType": "dateTime",
+            "sourceColumn": "date_estimee",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "annee_estimee",
+            "dataType": "int64",
+            "sourceColumn": "annee_estimee",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "annee_mois_estimee",
+            "dataType": "string",
+            "sourceColumn": "annee_mois_estimee",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dates estimées",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(Serveur, Base, [Query=\"SELECT date_estimee_sk, date_estimee, annee_estimee, annee_mois_estimee FROM dw.v_dim_date_estimee\"]),",
+                "    Clean = Source,",
+                "    NonEmpty = Table.SelectRows(Clean, each Record.Field(_, \"date_estimee_sk\") <> null),",
+                "    Types = Table.TransformColumnTypes(NonEmpty, {{\"date_estimee_sk\", Int64.Type}, {\"date_estimee\", type date}, {\"annee_estimee\", Int64.Type}, {\"annee_mois_estimee\", type text}}, \"en-US\")",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Géographie client",
+        "columns": [
+          {
+            "name": "geo_client_sk",
+            "dataType": "int64",
+            "sourceColumn": "geo_client_sk",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "etat_client",
+            "dataType": "string",
+            "sourceColumn": "etat_client",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nom_etat_client",
+            "dataType": "string",
+            "sourceColumn": "nom_etat_client",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "region_client",
+            "dataType": "string",
+            "sourceColumn": "region_client",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Localisation",
+            "dataType": "string",
+            "sourceColumn": "Localisation",
+            "summarizeBy": "none",
+            "dataCategory": "Place"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Géographie client",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(Serveur, Base, [Query=\"SELECT geo_client_sk, etat_client, nom_etat_client, region_client, CASE WHEN etat_client='NA' THEN NULL ELSE nom_etat_client || ', Brazil' END AS \"\"Localisation\"\" FROM dw.v_dim_geo_client\"]),",
+                "    Clean = Source,",
+                "    NonEmpty = Table.SelectRows(Clean, each Record.Field(_, \"geo_client_sk\") <> null),",
+                "    Types = Table.TransformColumnTypes(NonEmpty, {{\"geo_client_sk\", Int64.Type}, {\"etat_client\", type text}, {\"nom_etat_client\", type text}, {\"region_client\", type text}, {\"Localisation\", type text}}, \"en-US\")",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Géographie vendeur",
+        "columns": [
+          {
+            "name": "geo_vendeur_sk",
+            "dataType": "int64",
+            "sourceColumn": "geo_vendeur_sk",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "etat_vendeur",
+            "dataType": "string",
+            "sourceColumn": "etat_vendeur",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nom_etat_vendeur",
+            "dataType": "string",
+            "sourceColumn": "nom_etat_vendeur",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "region_vendeur",
+            "dataType": "string",
+            "sourceColumn": "region_vendeur",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Localisation",
+            "dataType": "string",
+            "sourceColumn": "Localisation",
+            "summarizeBy": "none",
+            "dataCategory": "Place"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Géographie vendeur",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(Serveur, Base, [Query=\"SELECT geo_vendeur_sk, etat_vendeur, nom_etat_vendeur, region_vendeur, CASE WHEN etat_vendeur='NA' THEN NULL ELSE nom_etat_vendeur || ', Brazil' END AS \"\"Localisation\"\" FROM dw.v_dim_geo_vendeur\"]),",
+                "    Clean = Source,",
+                "    NonEmpty = Table.SelectRows(Clean, each Record.Field(_, \"geo_vendeur_sk\") <> null),",
+                "    Types = Table.TransformColumnTypes(NonEmpty, {{\"geo_vendeur_sk\", Int64.Type}, {\"etat_vendeur\", type text}, {\"nom_etat_vendeur\", type text}, {\"region_vendeur\", type text}, {\"Localisation\", type text}}, \"en-US\")",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Produits",
+        "columns": [
+          {
+            "name": "produit_sk",
+            "dataType": "int64",
+            "sourceColumn": "produit_sk",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "categorie_en",
+            "dataType": "string",
+            "sourceColumn": "categorie_en",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Produits",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(Serveur, Base, [Query=\"SELECT produit_sk, product_id, categorie_en FROM dw.dim_produit\"]),",
+                "    Clean = Source,",
+                "    NonEmpty = Table.SelectRows(Clean, each Record.Field(_, \"produit_sk\") <> null),",
+                "    Types = Table.TransformColumnTypes(NonEmpty, {{\"produit_sk\", Int64.Type}, {\"product_id\", type text}, {\"categorie_en\", type text}}, \"en-US\")",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Vendeurs",
+        "columns": [
+          {
+            "name": "vendeur_sk",
+            "dataType": "int64",
+            "sourceColumn": "vendeur_sk",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "seller_id",
+            "dataType": "string",
+            "sourceColumn": "seller_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "etat_vendeur",
+            "dataType": "string",
+            "sourceColumn": "etat_vendeur",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Vendeurs",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(Serveur, Base, [Query=\"SELECT vendeur_sk, seller_id, etat_vendeur FROM dw.dim_vendeur\"]),",
+                "    Clean = Source,",
+                "    NonEmpty = Table.SelectRows(Clean, each Record.Field(_, \"vendeur_sk\") <> null),",
+                "    Types = Table.TransformColumnTypes(NonEmpty, {{\"vendeur_sk\", Int64.Type}, {\"seller_id\", type text}, {\"etat_vendeur\", type text}}, \"en-US\")",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Clients",
+        "columns": [
+          {
+            "name": "client_sk",
+            "dataType": "int64",
+            "sourceColumn": "client_sk",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "customer_unique_id",
+            "dataType": "string",
+            "sourceColumn": "customer_unique_id",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Clients",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(Serveur, Base, [Query=\"SELECT client_sk, customer_unique_id FROM dw.dim_client\"]),",
+                "    Clean = Source,",
+                "    NonEmpty = Table.SelectRows(Clean, each Record.Field(_, \"client_sk\") <> null),",
+                "    Types = Table.TransformColumnTypes(NonEmpty, {{\"client_sk\", Int64.Type}, {\"customer_unique_id\", type text}}, \"en-US\")",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Statuts",
+        "columns": [
+          {
+            "name": "statut_sk",
+            "dataType": "int64",
+            "sourceColumn": "statut_sk",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "order_status",
+            "dataType": "string",
+            "sourceColumn": "order_status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "libelle_fr",
+            "dataType": "string",
+            "sourceColumn": "libelle_fr",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "est_livree",
+            "dataType": "boolean",
+            "sourceColumn": "est_livree",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Statuts",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(Serveur, Base, [Query=\"SELECT statut_sk, order_status, libelle_fr, est_livree FROM dw.dim_statut\"]),",
+                "    Clean = Source,",
+                "    NonEmpty = Table.SelectRows(Clean, each Record.Field(_, \"statut_sk\") <> null),",
+                "    Types = Table.TransformColumnTypes(NonEmpty, {{\"statut_sk\", Int64.Type}, {\"order_status\", type text}, {\"libelle_fr\", type text}, {\"est_livree\", type logical}}, \"en-US\")",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Paiements",
+        "columns": [
+          {
+            "name": "paiement_sk",
+            "dataType": "int64",
+            "sourceColumn": "paiement_sk",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "mode_paiement_principal",
+            "dataType": "string",
+            "sourceColumn": "mode_paiement_principal",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nb_echeances_max",
+            "dataType": "int64",
+            "sourceColumn": "nb_echeances_max",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "est_multi_paiement",
+            "dataType": "boolean",
+            "sourceColumn": "est_multi_paiement",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Paiements",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(Serveur, Base, [Query=\"SELECT paiement_sk, mode_paiement_principal, nb_echeances_max, est_multi_paiement FROM dw.dim_paiement\"]),",
+                "    Clean = Source,",
+                "    NonEmpty = Table.SelectRows(Clean, each Record.Field(_, \"paiement_sk\") <> null),",
+                "    Types = Table.TransformColumnTypes(NonEmpty, {{\"paiement_sk\", Int64.Type}, {\"mode_paiement_principal\", type text}, {\"nb_echeances_max\", Int64.Type}, {\"est_multi_paiement\", type logical}}, \"en-US\")",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Ventes",
+        "columns": [
+          {
+            "name": "vente_sk",
+            "dataType": "int64",
+            "sourceColumn": "vente_sk",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "date_achat_sk",
+            "dataType": "int64",
+            "sourceColumn": "date_achat_sk",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "date_livraison_sk",
+            "dataType": "int64",
+            "sourceColumn": "date_livraison_sk",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "date_estimee_sk",
+            "dataType": "int64",
+            "sourceColumn": "date_estimee_sk",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "client_sk",
+            "dataType": "int64",
+            "sourceColumn": "client_sk",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "vendeur_sk",
+            "dataType": "int64",
+            "sourceColumn": "vendeur_sk",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "produit_sk",
+            "dataType": "int64",
+            "sourceColumn": "produit_sk",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "geo_client_sk",
+            "dataType": "int64",
+            "sourceColumn": "geo_client_sk",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "geo_vendeur_sk",
+            "dataType": "int64",
+            "sourceColumn": "geo_vendeur_sk",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "statut_sk",
+            "dataType": "int64",
+            "sourceColumn": "statut_sk",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "paiement_sk",
+            "dataType": "int64",
+            "sourceColumn": "paiement_sk",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_item_id",
+            "dataType": "int64",
+            "sourceColumn": "order_item_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "prix",
+            "dataType": "double",
+            "sourceColumn": "prix",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "frais_port",
+            "dataType": "double",
+            "sourceColumn": "frais_port",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "montant_ligne",
+            "dataType": "double",
+            "sourceColumn": "montant_ligne",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "quantite",
+            "dataType": "int64",
+            "sourceColumn": "quantite",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "delai_livraison_jours",
+            "dataType": "double",
+            "sourceColumn": "delai_livraison_jours",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "retard_jours",
+            "dataType": "double",
+            "sourceColumn": "retard_jours",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "est_en_retard",
+            "dataType": "int64",
+            "sourceColumn": "est_en_retard",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "note_client",
+            "dataType": "int64",
+            "sourceColumn": "note_client",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "meme_etat",
+            "dataType": "int64",
+            "sourceColumn": "meme_etat",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "montant_paye_commande",
+            "dataType": "double",
+            "sourceColumn": "montant_paye_commande",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Tranche retard",
+            "dataType": "string",
+            "sourceColumn": "Tranche retard",
+            "summarizeBy": "none",
+            "sortByColumn": "Ordre tranche"
+          },
+          {
+            "name": "Ordre tranche",
+            "dataType": "int64",
+            "sourceColumn": "Ordre tranche",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Ventes",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(Serveur, Base, [Query=\"SELECT vente_sk, date_achat_sk, date_livraison_sk, date_estimee_sk, client_sk, vendeur_sk, produit_sk, geo_client_sk, geo_vendeur_sk, statut_sk, paiement_sk, order_id, order_item_id, prix, frais_port, montant_ligne, quantite, delai_livraison_jours, retard_jours, est_en_retard, note_client, meme_etat, montant_paye_commande, CASE WHEN retard_jours IS NULL THEN NULL WHEN retard_jours<=0 THEN '0 · À temps' WHEN retard_jours<=3 THEN '1–3 jours' WHEN retard_jours<=7 THEN '4–7 jours' ELSE '> 7 jours' END AS \"\"Tranche retard\"\", CASE WHEN retard_jours IS NULL THEN NULL WHEN retard_jours<=0 THEN 0 WHEN retard_jours<=3 THEN 1 WHEN retard_jours<=7 THEN 2 ELSE 3 END AS \"\"Ordre tranche\"\" FROM dw.fact_ventes\"]),",
+                "    Clean = Source,",
+                "    NonEmpty = Table.SelectRows(Clean, each Record.Field(_, \"vente_sk\") <> null),",
+                "    Types = Table.TransformColumnTypes(NonEmpty, {{\"vente_sk\", Int64.Type}, {\"date_achat_sk\", Int64.Type}, {\"date_livraison_sk\", Int64.Type}, {\"date_estimee_sk\", Int64.Type}, {\"client_sk\", Int64.Type}, {\"vendeur_sk\", Int64.Type}, {\"produit_sk\", Int64.Type}, {\"geo_client_sk\", Int64.Type}, {\"geo_vendeur_sk\", Int64.Type}, {\"statut_sk\", Int64.Type}, {\"paiement_sk\", Int64.Type}, {\"order_id\", type text}, {\"order_item_id\", Int64.Type}, {\"prix\", type number}, {\"frais_port\", type number}, {\"montant_ligne\", type number}, {\"quantite\", Int64.Type}, {\"delai_livraison_jours\", type number}, {\"retard_jours\", type number}, {\"est_en_retard\", Int64.Type}, {\"note_client\", Int64.Type}, {\"meme_etat\", Int64.Type}, {\"montant_paye_commande\", type number}, {\"Tranche retard\", type text}, {\"Ordre tranche\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "CA hors port",
+            "expression": "SUM(Ventes[prix])",
+            "formatString": "\"R$\" #,##0.00"
+          },
+          {
+            "name": "Commandes",
+            "expression": "COALESCE(DISTINCTCOUNT(Ventes[order_id]),0)",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Articles",
+            "expression": "SUM(Ventes[quantite])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Panier moyen",
+            "expression": "DIVIDE([CA hors port], [Commandes])",
+            "formatString": "\"R$\" #,##0.00"
+          },
+          {
+            "name": "Port total",
+            "expression": "SUM(Ventes[frais_port])",
+            "formatString": "\"R$\" #,##0.00"
+          },
+          {
+            "name": "Montant payé",
+            "expression": "SUMX(VALUES(Ventes[order_id]), CALCULATE(MAX(Ventes[montant_paye_commande])))",
+            "formatString": "\"R$\" #,##0.00"
+          },
+          {
+            "name": "Délai moyen",
+            "expression": "AVERAGEX(VALUES(Ventes[order_id]), CALCULATE(MAX(Ventes[delai_livraison_jours])))",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Note moyenne",
+            "expression": "AVERAGEX(VALUES(Ventes[order_id]), CALCULATE(MAX(Ventes[note_client])))",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Note selon retard",
+            "expression": "CALCULATE([Note moyenne], KEEPFILTERS(NOT ISBLANK(Ventes[retard_jours])))",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Commandes évaluables",
+            "expression": "COALESCE(COUNTROWS(FILTER(VALUES(Ventes[order_id]), NOT ISBLANK(CALCULATE(MAX(Ventes[est_en_retard]))))),0)",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Commandes en retard",
+            "expression": "COALESCE(COUNTROWS(FILTER(VALUES(Ventes[order_id]), CALCULATE(MAX(Ventes[est_en_retard])) = 1)),0)",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Taux de retard",
+            "expression": "DIVIDE([Commandes en retard], [Commandes évaluables])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Avis disponibles",
+            "expression": "COALESCE(COUNTROWS(FILTER(VALUES(Ventes[order_id]), NOT ISBLANK(CALCULATE(MAX(Ventes[note_client]))))),0)",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "CA mois précédent",
+            "expression": "VAR D = MAX('Dates achat'[date_achat]) RETURN IF(HASONEVALUE('Dates achat'[annee_mois_achat]) && NOT ISBLANK(D), CALCULATE([CA hors port], FILTER(ALL('Dates achat'), 'Dates achat'[date_achat] >= EOMONTH(D,-2)+1 && 'Dates achat'[date_achat] <= EOMONTH(D,-1))))",
+            "formatString": "\"R$\" #,##0.00"
+          },
+          {
+            "name": "Croissance CA",
+            "expression": "DIVIDE([CA hors port] - [CA mois précédent], [CA mois précédent])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Part CA catégorie",
+            "expression": "DIVIDE([CA hors port], CALCULATE([CA hors port], REMOVEFILTERS(Produits[categorie_en])))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Cible CA",
+            "expression": "VAR Mois = CALCULATETABLE(VALUES('Dates achat'[annee_mois_achat]), CROSSFILTER(Ventes[date_achat_sk], 'Dates achat'[date_achat_sk], BOTH)) RETURN 1000000 * COUNTROWS(FILTER(Mois, NOT ISBLANK('Dates achat'[annee_mois_achat])))",
+            "formatString": "\"R$\" #,##0.00"
+          },
+          {
+            "name": "Cible panier",
+            "expression": "140",
+            "formatString": "\"R$\" #,##0.00"
+          },
+          {
+            "name": "Cible retard",
+            "expression": "0.10",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Cible note",
+            "expression": "4.2",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Vendeur à surveiller",
+            "expression": "IF([Commandes] >= 20 && NOT ISBLANK([Note moyenne]) && [Note moyenne] < 3, 1, BLANK())",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Commandes à surveiller",
+            "expression": "IF([Vendeur à surveiller]=1,[Commandes],BLANK())",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Note à surveiller",
+            "expression": "IF([Vendeur à surveiller]=1,[Note moyenne],BLANK())",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Couleur CA",
+            "expression": "IF(ISBLANK([CA hors port]), \"#7B8794\", IF([CA hors port] >= [Cible CA], \"#087E64\", \"#C43B47\"))"
+          },
+          {
+            "name": "Statut CA",
+            "expression": "IF(ISBLANK([CA hors port]), \"Non disponible\", IF([CA hors port] >= [Cible CA], \"Objectif atteint\", \"À surveiller\"))"
+          },
+          {
+            "name": "Couleur panier",
+            "expression": "IF(ISBLANK([Panier moyen]), \"#7B8794\", IF([Panier moyen] >= [Cible panier], \"#087E64\", \"#C43B47\"))"
+          },
+          {
+            "name": "Statut panier",
+            "expression": "IF(ISBLANK([Panier moyen]), \"Non disponible\", IF([Panier moyen] >= [Cible panier], \"Objectif atteint\", \"À surveiller\"))"
+          },
+          {
+            "name": "Couleur retard",
+            "expression": "IF(ISBLANK([Taux de retard]), \"#7B8794\", IF([Taux de retard] <= [Cible retard], \"#087E64\", \"#C43B47\"))"
+          },
+          {
+            "name": "Statut retard",
+            "expression": "IF(ISBLANK([Taux de retard]), \"Non disponible\", IF([Taux de retard] <= [Cible retard], \"Objectif atteint\", \"À surveiller\"))"
+          },
+          {
+            "name": "Couleur note",
+            "expression": "IF(ISBLANK([Note moyenne]), \"#7B8794\", IF([Note moyenne] >= [Cible note], \"#087E64\", \"#C43B47\"))"
+          },
+          {
+            "name": "Statut note",
+            "expression": "IF(ISBLANK([Note moyenne]), \"Non disponible\", IF([Note moyenne] >= [Cible note], \"Objectif atteint\", \"À surveiller\"))"
+          },
+          {
+            "name": "Carte Brésil SVG",
+            "expression": "VAR Shapes = DATATABLE(\"UF\", STRING, \"ShapePath\", STRING, {{\"AC\",\"M23.5 125.4L6.5 120.6L7.2 122.7L4.7 124.5L13.8 137.2L11.8 141.8L19.9 142.7L21.3 147.2L30.3 146.8L36.8 141.9L35.7 156.4L54.8 157.4L72.4 146.3L53.8 138.5L40.9 127.4L23.5 125.4Z\"},{\"AL\",\"M335.7 139.4L333.9 141.8L350.6 151.8L362 137.2L353.9 137.2L345.6 141.5L338.1 136.6L335.7 139.4Z\"},{\"AM\",\"M42.9 89.1L41.1 95.3L34.4 93.5L32.8 95.5L23.7 96.9L15 102.5L11.6 110.8L12.8 114.3L7.9 117.3L6.5 120.6L17.6 124.7L40.9 127.4L53.8 138.5L70.7 145.5L74.4 141.7L80.7 143.2L84.9 140.4L86.9 141.7L89.2 137.9L95.3 137.5L100.1 128.6L107 128.6L115.1 136.8L117.6 135.1L147.7 136.1L150.5 122.9L147.9 116.1L169.3 73.6L164 75.6L160.2 71.6L152.2 68.1L151.5 65.3L148.9 65.8L143.8 58.4L143.6 52.8L133.1 52.8L128.5 63.2L124.8 60.2L120 61.2L118.4 67.2L119.8 69.7L110.3 62.2L113.3 58.2L107.3 36.6L102.4 34.9L96.9 36.9L93.6 42.4L93 41.1L86.4 44.6L82.4 49.3L82.1 46L75.3 48.3L70.3 43.9L68.2 44.5L65.6 34.8L60.6 38.5L57.9 36.9L58.3 39.3L42.8 39.4L42.8 45.3L47.6 45.2L49.5 49.3L41 50L40.9 56.9L45 59.8L46.9 65.4L42.9 89.1Z\"},{\"AP\",\"M214.8 19.2L210.4 13.8L210.2 17.8L198.7 35.1L190.7 33.3L187.6 35.7L180.6 32.8L181.7 38.9L193.8 43.8L198.4 56.5L203.1 64.9L206 66.4L209.8 65L214.3 56.3L226.4 45.9L226.1 39.7L221.5 38.6L219.1 35.5L214.8 19.2Z\"},{\"BA\",\"M331.1 137.6L323.3 133.8L311.7 142.4L307.2 135.3L291.9 143.7L285.8 140.4L282 143L283.4 147.7L279.8 152.6L271.9 155.7L269.1 154.8L264.7 148.6L257 159.8L261.5 162.1L258.9 162.2L258.6 166L260.4 170.2L259.2 174.4L261.2 174L259.2 177.1L261.6 177.5L259.8 183.5L263.1 187.3L261.5 195.6L275.5 187.1L280.9 186.5L282.6 187.1L281.7 190L284.9 191.5L288.2 190L296.6 194.3L300.8 194.1L305.2 200L315.2 200.6L318.7 203.4L311.8 214.9L315.4 220.6L320.5 223.9L325.3 217.9L324.6 213.1L328 201L326 190.9L327.3 176.8L333 174L341.9 160.5L337.6 161.2L333.9 155.8L333.8 153.9L337.5 153.5L338 149L335.8 142.7L331.1 137.6Z\"},{\"CE\",\"M305.8 83.3L304.4 86L307.3 93.7L305.9 100L308.9 102.8L310.1 115L314 117.8L312.6 122.5L319.8 122.6L326.9 127.4L330.7 122.7L328.8 118.8L331.5 111.5L334.3 109.8L339.1 100.5L342.7 99.6L331.5 89.3L317.9 81.6L305.7 81.8L305.8 83.3Z\"},{\"DF\",\"M243.6 202.9L250.2 202.9L250 198.6L242 197.8L241.2 202.9L243.6 202.9Z\"},{\"ES\",\"M312.1 246.2L319.1 236L320.5 223.9L312.6 219.8L306.7 223.6L309 228.3L306 228.7L308.5 231.1L308.5 234.6L304.4 241.1L301.2 241.1L300.2 246.2L301.6 249.4L308.6 251.2L312.1 246.2Z\"},{\"GO\",\"M256.4 174.5L249.4 177.2L247.3 175.8L246.7 179.1L242.2 177.6L242.5 176.2L238.5 177.7L237.9 174.9L233.5 172.9L231.2 177.3L222.5 172.9L224.1 169.2L222.6 170.1L217.4 181.6L215.4 192.5L211.3 193.8L208.1 200.8L200.7 205.2L201.2 207.2L195.8 214.3L196.9 223.7L200 224.1L198.5 226.4L217.8 234.4L222.9 227.1L231.2 226.6L235.4 223.6L244.2 225.4L250.4 221.2L250.6 217.2L248.1 215.8L251.8 211.4L248.8 206.7L250.2 202.9L241.2 202.9L241.2 200.8L242 197.8L248.5 197.8L250.1 202.7L254.8 201.2L253.7 193.7L257.6 193.7L257.6 190.5L261.8 192.1L263.1 187.3L259.6 182.1L261.6 177.5L259.2 177.1L261.2 174L256.4 174.5Z\"},{\"MA\",\"M256.4 141.8L258.1 147.9L262.7 149.6L264.1 142.4L262.2 137.3L267.2 125.8L274.2 123.2L279.5 117.8L290.6 116.4L291.2 113L288.9 109.6L291.6 102.9L289.9 94L294.4 86.9L297.1 86.8L300.9 82.4L300.8 80.3L294.5 80.1L286.9 76.7L283.4 78.3L284.3 76.2L279.2 80.7L280.3 77.3L277.8 78.1L276.7 82.3L274.5 82.9L277.3 76.7L276.3 74.9L274.4 76.2L276.2 73.5L273.2 70.9L274.7 70.1L272.4 70L272.7 68.2L268.4 69.9L268.6 67.5L267 68.8L263.5 64.9L260.7 67L259.6 75L252.2 90.7L247.3 97.2L236.9 104.4L244.4 103.4L248.6 106.9L249.1 115L246.1 121.1L252.9 129.3L257.6 128.6L252.4 138.6L256.4 141.8Z\"},{\"MG\",\"M254.1 252.1L257.5 252.9L255.5 260.4L260.9 266.1L264.3 265.3L265.2 262.9L267.7 263.6L282.8 258.2L288.5 258.6L296.5 255L300.3 242.6L304.4 241.1L308.5 234.6L308.5 231.1L306 228.7L309 228.3L306.7 223.6L310.3 221.8L309.1 220.7L315.4 220.6L311.8 214.9L318.2 202.4L311 199.3L305.2 200L300.8 194.1L296.6 194.3L290.4 190.5L284.9 191.5L281.7 190L282.6 187.1L280.9 186.5L275.5 187.1L261.5 195.6L261.9 192L257.6 190.5L257.6 193.7L253.7 193.7L254.8 201.2L250.1 202.7L248.8 206.7L251.8 211.4L248.1 215.8L250.6 217.2L250.4 221.2L244.2 225.4L235.4 223.6L231.2 226.6L222.9 227.1L215.8 236.4L216.2 240L221.2 237.2L230 238.5L235.6 243.2L236.2 240.7L248.5 238.9L250.9 241.2L250.9 247.1L254.1 252.1Z\"},{\"MS\",\"M154.1 216.8L156.8 222.9L150.6 237L153.1 238.9L150.2 240.7L153.3 247.8L151.8 258.4L162.4 260.4L166.6 258.3L171.6 260.2L175.7 275.8L182.3 274.4L186 276.6L192.8 265.8L206.5 254.6L210.9 244.9L216.2 240.1L216.8 234.3L198.5 226.4L200 224.1L196.9 223.7L197.1 221.1L189 220L191.5 213.9L185.8 217.7L183.2 215.9L178.1 217.6L169.8 213.2L163.5 214.4L156.9 219.7L154.1 216.8Z\"},{\"MT\",\"M160.4 139.7L155.5 135.8L155.1 130.8L150.5 122.9L147.7 136.1L118.8 136.1L119.1 156.3L129.2 156.3L133.6 157.5L134.2 159.5L132.5 164.2L135.4 168.7L126.9 181.2L129.9 183.9L131.1 194.1L128.1 194.1L131.2 197.6L131.8 204.9L148.8 204.9L148.1 213.3L156.9 219.7L163.5 214.4L169.8 213.2L178.1 217.6L183.2 215.9L187.9 217.3L191.5 213.9L189 220L197.1 221.1L195.8 214.3L201.2 207.2L200.7 205.2L208.1 200.8L211.3 193.8L215.4 192.5L220.7 173.5L219 171.1L219.8 153.3L223.3 145.7L163.3 141.7L160.4 139.7Z\"},{\"PA\",\"M240.8 105.8L236.9 104.4L247.3 97.2L256 83.7L260.3 72L261.6 65.4L260.3 63.3L257.9 64.6L256.4 62.6L244.6 60.4L240 63.5L239.9 57.3L231.1 57L230.9 54.6L228.2 53.8L230.1 52.1L223.9 52.1L225.1 50.3L223.3 48.8L214.3 56.3L209.8 65L206 66.4L203.1 64.9L198.4 56.5L193.8 43.8L181.7 38.9L180 31L176 33L170.4 32L168.9 34.4L171.1 36.5L170.2 38.3L158.2 36.8L156.3 39.3L143.6 43.9L143.8 58.4L147.9 64.7L150.4 66.5L151.5 65.3L152.2 68.1L160.2 71.6L164 75.6L169.3 73.6L147.4 117.6L155.1 130.8L155.5 135.8L163.3 141.7L223.3 145.7L232.6 130.7L233.1 126.9L231.1 124.2L232.7 118.9L240.3 113.6L242.5 106.7L240.8 105.8Z\"},{\"PB\",\"M344.9 123.3L341.8 128.3L345.4 131.6L350.5 127.1L357.1 126.1L360.8 123.2L364.9 124.6L363.7 114.9L351 113.2L347.4 119.3L346.5 117.1L340.5 116.9L343.4 110.8L334.7 115.2L330.6 113.7L328.8 118.8L330.3 126.5L335.8 126.8L342.6 122.1L344.9 123.3Z\"},{\"PE\",\"M348.5 141.1L353.9 137.2L362 137.2L364.9 124.6L360.8 123.2L357.1 126.1L350.5 127.1L345.4 131.6L341.8 128.3L345.1 124L342.6 122.1L335.8 126.8L329.2 125.3L325.7 127.5L319.8 122.6L312.6 122.5L310.8 124L311.8 129.8L304.9 135.3L308.6 136.5L311.7 142.4L323.3 133.8L331.5 136.8L333.6 141L338.1 136.6L345.6 141.5L348.5 141.1Z\"},{\"PI\",\"M263.8 144.3L262.5 150.5L265.9 148.2L267.6 153.1L271.9 155.7L282.1 150L283.8 145.8L282.6 142.2L285.8 140.4L291.9 143.7L299.8 140.5L311.8 129.8L310.8 124L314 117.8L310.1 115L308.9 102.8L305.9 100L307.3 93.7L304.4 86L305.2 82.1L300.6 80.6L299.2 84.8L294.4 86.9L289.9 94L291.6 102.9L288.9 106.9L291.2 113L289.9 117.3L281 117.2L274.2 123.2L267.2 125.8L262.2 137.3L263.8 144.3Z\"},{\"PR\",\"M214.2 299.9L214.3 297.1L220.2 294.4L229.1 296.5L238.3 294.2L242.9 288L241.6 285.1L238.7 286L238.3 282.2L231.7 282.1L228.8 269.4L224.9 265.9L218.1 266.4L205.8 262.4L196.8 263.3L192.8 265.8L185.4 277.4L183.1 290.6L188.7 290.6L191.9 296.7L212.4 301L214.2 299.9Z\"},{\"RJ\",\"M281.7 266L287.2 266.9L289.4 264L288.8 266.4L298.7 266.2L300.7 261.4L308.2 257.8L308.6 251.2L301.6 249.4L300.2 246.2L297.6 248.2L296.5 255L288.5 258.6L282.8 258.2L273.2 261.2L279.1 263.8L273.3 266.6L273.9 270.2L275.7 269.5L274.4 267.3L281.7 266Z\"},{\"RN\",\"M337.5 104.1L330.6 113.1L333.1 115.1L342.6 110.7L343.6 111.8L340.5 116.9L346.5 117.1L347.4 119.3L351 113.2L363.7 114.9L358.9 102.6L347.6 101.9L342.7 99.6L339.1 100.5L337.5 104.1Z\"},{\"RO\",\"M119.1 156.3L118.4 140.4L119.9 137.3L117.6 135.1L113.8 136.2L107 128.6L100.1 128.6L95.3 137.5L89.2 137.9L86.1 142.1L84.9 140.4L80.7 143.2L74.4 141.7L70.7 145.5L84.1 144.6L84.6 161L87.1 165.6L92.9 169.7L105 171.5L116.7 179.7L126.9 181.2L135.4 168.7L132.5 164.2L133.6 157.5L119.1 156.3Z\"},{\"RR\",\"M134.6 22.4L137.9 18.9L136.4 14.9L131.9 13.6L133.7 8.5L131.5 6.7L127.1 7.1L128 9.6L124.2 13.7L108.1 18.1L108.1 21.4L106.3 22L102.2 18.6L96.9 19.6L93.9 16.9L89 16.6L95.4 23.2L96 32.1L102 32.6L102.4 34.9L108.5 37.4L107.6 40.6L110.7 45.2L110.2 51.1L113.3 58.2L110.3 62.2L119.8 69.7L118.4 67.2L120 61.2L124.8 60.2L128.5 63.2L133.1 52.8L143.6 52.8L143.4 43.1L136.2 39L134.3 33.5L134.6 22.4Z\"},{\"RS\",\"M167.2 321.3L155.8 333.5L162.4 332L170 338.4L170.1 341.2L174.1 338.9L196.2 355.7L201.3 350.9L200.3 357.3L196.7 356.9L193.5 361.1L194.4 365.6L201.3 359.8L206.1 351.1L204.6 348.2L207.7 343.3L212.1 341.2L215 335.2L213.4 331.7L216.8 335.2L219.7 333L220 335.7L218.7 334.6L219.1 337.7L214.6 341.6L214 344.6L206.1 348.1L206.3 350.9L218.3 341.4L228 325L224.1 323.8L228.1 318.6L219.8 316.4L210.4 308.1L194.5 304.6L181.1 308.5L167.2 321.3Z\"},{\"SC\",\"M237.7 299.7L238.3 294.2L229.1 296.5L220.2 294.4L214.3 297.1L212.4 301L191.9 296.7L190.1 305.1L197.6 304.5L210.4 308.1L219.8 316.4L227.9 317.6L224.1 324.5L228 325L237.3 315.9L240.4 307.7L238.3 306.5L237.7 299.7Z\"},{\"SE\",\"M349 151L335.8 142.7L338.2 150.3L337.5 153.5L333.8 153.9L333.9 155.8L335.9 159.6L339.7 161.5L350.6 151.8L349 151Z\"},{\"SP\",\"M229.5 274.1L232.3 278.9L231.7 282.1L238.3 282.2L238.7 286L241.6 285.1L242.9 288L253.9 278.3L263.6 273.8L267.8 274.2L267.7 272.5L273.9 270.2L273.3 266.6L279.1 263.8L273.2 261.3L259 265.9L255.5 260.4L257.5 252.9L252.9 252.3L250.9 241.2L248.5 238.9L236.2 240.7L235.6 243.2L234.7 240.8L232.2 241.6L232.3 238.9L221.2 237.2L213 242.5L203.4 258.7L196.8 263.3L205.8 262.4L218.1 266.4L224.9 265.9L228.8 269.4L229.5 274.1Z\"},{\"TO\",\"M248 119.8L248.6 106.9L244.4 103.4L238.6 103.3L236.9 104.4L242.5 106.7L241.2 111.3L237.7 116.5L232.7 118.9L231.1 124.2L233.1 126.9L232 132.3L225.1 140.7L219.8 153.3L219.7 173.1L224.1 169.2L222.5 172.9L231.2 177.3L232.4 173.7L235.8 173L238.5 177.7L242.5 176.2L242.2 177.6L246.7 179.1L247.3 175.8L249.4 177.2L258.4 173.2L258.8 174.7L261.2 174L259.2 174.4L260.4 170.2L258.6 166L258.9 162.2L261.5 162.1L257.1 158.8L265 149.6L259.2 148.9L256.4 141.8L252.4 138.6L257.9 129.4L256.6 127.8L252.9 129.3L246.1 121.1L248 119.8Z\"}})\nVAR MaxCA = MAXX(VALUES('Géographie client'[etat_client]), CALCULATE([CA hors port]))\nVAR MapPaths = CONCATENATEX(Shapes,\n VAR UF = [UF]\n VAR Sales = CALCULATE([CA hors port], KEEPFILTERS('Géographie client'[etat_client] = UF))\n VAR Ratio = DIVIDE(Sales, MaxCA)\n VAR Shade = SWITCH(TRUE(), ISBLANK(Sales), \"%23E2E8F0\", Ratio >= 0.75, \"%230D4F64\", Ratio >= 0.4, \"%230D9488\", Ratio >= 0.15, \"%235EC9BD\", \"%23B7E9E2\")\n RETURN \"<path d='\" & [ShapePath] & \"' fill='\" & Shade & \"' stroke='white' stroke-width='0.8' fill-rule='evenodd'/>\", \"\")\nRETURN \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 395'><rect width='500' height='395' fill='white'/>\" & MapPaths &\n\"<g font-family='Segoe UI,Arial' font-size='12' fill='%2352627A'><text x='386' y='37' font-weight='bold'>CA relatif</text><rect x='386' y='55' width='15' height='15' rx='3' fill='%230D4F64'/><text x='408' y='67'>75–100 %25</text><rect x='386' y='82' width='15' height='15' rx='3' fill='%230D9488'/><text x='408' y='94'>40–75 %25</text><rect x='386' y='109' width='15' height='15' rx='3' fill='%235EC9BD'/><text x='408' y='121'>15–40 %25</text><rect x='386' y='136' width='15' height='15' rx='3' fill='%23B7E9E2'/><text x='408' y='148'>&lt; 15 %25</text><rect x='386' y='163' width='15' height='15' rx='3' fill='%23E2E8F0'/><text x='408' y='175'>Aucun CA</text><text x='386' y='201' font-size='10'>Max. état = 100 %25</text></g></svg>\"",
+            "dataCategory": "ImageUrl"
+          },
+          {
+            "name": "Commandes à temps",
+            "expression": "[Commandes évaluables] - [Commandes en retard]",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Taux à temps",
+            "expression": "DIVIDE([Commandes à temps], [Commandes évaluables])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Vendeurs surveillés",
+            "expression": "COUNTROWS(FILTER(VALUES(Vendeurs[seller_id]), CALCULATE([Vendeur à surveiller]) = 1)) + 0",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Rang catégorie",
+            "expression": "IF(NOT ISBLANK([CA hors port]), RANKX(ALLSELECTED(Produits[categorie_en]), [CA hors port],,DESC,SKIP))",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Top 10 catégorie",
+            "expression": "IF(NOT ISBLANK([Rang catégorie]) && [Rang catégorie]<=10,1,BLANK())",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Rang retard État",
+            "expression": "IF([Commandes évaluables]>0, RANKX(FILTER(ALLSELECTED('Géographie client'[etat_client]), CALCULATE([Commandes évaluables])>0), [Taux de retard],,DESC,SKIP))",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Top 5 retard",
+            "expression": "IF(NOT ISBLANK([Rang retard État]) && [Rang retard État]<=5,1,BLANK())",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Couleur tranche retard",
+            "expression": "SWITCH(SELECTEDVALUE(Ventes[Tranche retard]), \"0 · À temps\", \"#0D9488\", \"1–3 jours\", \"#E59B35\", \"4–7 jours\", \"#EC795F\", \"> 7 jours\", \"#D84B59\", \"#94A3B8\")"
+          },
+          {
+            "name": "Couleur taux État",
+            "expression": "IF(ISBLANK([Taux de retard]), \"#94A3B8\", IF([Taux de retard] > [Cible retard], \"#D84B59\", \"#0D9488\"))"
+          },
+          {
+            "name": "Rang vendeur",
+            "expression": "IF(ISINSCOPE(Vendeurs[seller_id]) && NOT ISBLANK([CA hors port]), RANKX(FILTER(CALCULATETABLE(VALUES(Vendeurs[seller_id]), REMOVEFILTERS(Vendeurs[seller_id])), NOT ISBLANK(CALCULATE([CA hors port]))), [CA hors port],,DESC,SKIP))",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Note à temps",
+            "expression": "CALCULATE([Note moyenne], KEEPFILTERS(Ventes[est_en_retard] = 0), KEEPFILTERS(NOT ISBLANK(Ventes[est_en_retard])))",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Note en retard",
+            "expression": "CALCULATE([Note moyenne], KEEPFILTERS(Ventes[est_en_retard] = 1))",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Écart satisfaction",
+            "expression": "IF(NOT ISBLANK([Note à temps]) && NOT ISBLANK([Note en retard]), [Note à temps] - [Note en retard])",
+            "formatString": "0.00"
+          }
+        ]
+      },
+      {
+        "name": "Risques",
+        "columns": [
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_item_id",
+            "dataType": "int64",
+            "sourceColumn": "order_item_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "produit_sk",
+            "dataType": "int64",
+            "sourceColumn": "produit_sk",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "geo_client_sk",
+            "dataType": "int64",
+            "sourceColumn": "geo_client_sk",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "date_achat_sk",
+            "dataType": "int64",
+            "sourceColumn": "date_achat_sk",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "probabilite",
+            "dataType": "double",
+            "sourceColumn": "probabilite",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "classe_predite",
+            "dataType": "int64",
+            "sourceColumn": "classe_predite",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Risques",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(Serveur, Base, [Query=\"SELECT f.order_id,f.order_item_id,f.produit_sk,f.geo_client_sk,f.date_achat_sk,s.probabilite,s.classe_predite FROM dw.fact_ventes f JOIN dw.score_mecontentement s USING(order_id)\"]),",
+                "    Clean = Source,",
+                "    NonEmpty = Table.SelectRows(Clean, each Record.Field(_, \"order_id\") <> null),",
+                "    Types = Table.TransformColumnTypes(NonEmpty, {{\"order_id\", type text}, {\"order_item_id\", Int64.Type}, {\"produit_sk\", Int64.Type}, {\"geo_client_sk\", Int64.Type}, {\"date_achat_sk\", Int64.Type}, {\"probabilite\", type number}, {\"classe_predite\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Commandes scorées",
+            "expression": "COALESCE(DISTINCTCOUNTNOBLANK(Risques[order_id]),0)",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Probabilité risque",
+            "expression": "MAX(Risques[probabilite])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Classe prédite",
+            "expression": "MAX(Risques[classe_predite])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Commandes à risque",
+            "expression": "COALESCE(CALCULATE(DISTINCTCOUNTNOBLANK(Risques[order_id]), Risques[classe_predite]=1),0)",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Probabilité moyenne",
+            "expression": "AVERAGEX(VALUES(Risques[order_id]),CALCULATE(MAX(Risques[probabilite])))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "État commande",
+            "expression": "CONCATENATEX(CALCULATETABLE(VALUES('Géographie client'[etat_client]), CROSSFILTER(Risques[geo_client_sk], 'Géographie client'[geo_client_sk], BOTH)), 'Géographie client'[etat_client], \", \")"
+          },
+          {
+            "name": "Catégories commande",
+            "expression": "CONCATENATEX(CALCULATETABLE(VALUES(Produits[categorie_en]), CROSSFILTER(Risques[produit_sk], Produits[produit_sk], BOTH)), Produits[categorie_en], \", \")"
+          },
+          {
+            "name": "Couverture scoring",
+            "expression": "DIVIDE([Commandes scorées], [Commandes])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Part à risque",
+            "expression": "DIVIDE([Commandes à risque], [Commandes scorées])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Risques état graphique",
+            "expression": "IF([Commandes scorées]>0,[Commandes à risque],BLANK())",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Scores état graphique",
+            "expression": "IF([Commandes scorées]>0,[Commandes scorées],BLANK())",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Couleur disponibilité",
+            "expression": "IF([Commandes scorées]>0,\"#087E64\",\"#B7791F\")"
+          },
+          {
+            "name": "Disponibilité scores",
+            "expression": "IF([Commandes scorées]=0, \"Aucun score chargé\", \"Scores disponibles\")"
+          }
+        ]
+      },
+      {
+        "name": "Source",
+        "columns": [
+          {
+            "name": "Mode actif",
+            "dataType": "string",
+            "sourceColumn": "Mode actif",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Source des données",
+            "expression": "SELECTEDVALUE('Source'[Mode actif])"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Source",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [#\"Mode actif\" = text], {{\"OLIST · PostgreSQL\"}})"
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "fd41a0e1-d0d6-515b-b8a2-f972160e3c88",
+        "fromTable": "Ventes",
+        "fromColumn": "date_achat_sk",
+        "toTable": "Dates achat",
+        "toColumn": "date_achat_sk",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "4cbe3d8e-f013-57d2-ad9b-8c0adb439277",
+        "fromTable": "Risques",
+        "fromColumn": "date_achat_sk",
+        "toTable": "Dates achat",
+        "toColumn": "date_achat_sk",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "b300d34d-df51-5dc9-94a9-1f144b8a1482",
+        "fromTable": "Ventes",
+        "fromColumn": "date_livraison_sk",
+        "toTable": "Dates livraison",
+        "toColumn": "date_livraison_sk",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "f1e3494b-8f8a-52c6-9ead-0732391ff015",
+        "fromTable": "Ventes",
+        "fromColumn": "date_estimee_sk",
+        "toTable": "Dates estimées",
+        "toColumn": "date_estimee_sk",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "037121f8-28b1-5d78-9762-0fee7be7db88",
+        "fromTable": "Ventes",
+        "fromColumn": "client_sk",
+        "toTable": "Clients",
+        "toColumn": "client_sk",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "0874582b-96ca-53e8-a3a8-0a9b60702145",
+        "fromTable": "Ventes",
+        "fromColumn": "vendeur_sk",
+        "toTable": "Vendeurs",
+        "toColumn": "vendeur_sk",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "c8cd3c57-65f9-5c33-8307-62e89b12ee1b",
+        "fromTable": "Ventes",
+        "fromColumn": "produit_sk",
+        "toTable": "Produits",
+        "toColumn": "produit_sk",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "564c26da-d6f7-558c-b268-60d27631444c",
+        "fromTable": "Risques",
+        "fromColumn": "produit_sk",
+        "toTable": "Produits",
+        "toColumn": "produit_sk",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "beea7ec4-f7ed-5e8e-8171-e156e8135545",
+        "fromTable": "Ventes",
+        "fromColumn": "geo_client_sk",
+        "toTable": "Géographie client",
+        "toColumn": "geo_client_sk",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "028a8850-6629-58b6-bc2c-e9fe4103662c",
+        "fromTable": "Risques",
+        "fromColumn": "geo_client_sk",
+        "toTable": "Géographie client",
+        "toColumn": "geo_client_sk",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "5ce711fd-1617-53f6-b07d-de5d6c5c587a",
+        "fromTable": "Ventes",
+        "fromColumn": "geo_vendeur_sk",
+        "toTable": "Géographie vendeur",
+        "toColumn": "geo_vendeur_sk",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "643bee7e-f078-5e75-80b2-b453b6a56e40",
+        "fromTable": "Ventes",
+        "fromColumn": "statut_sk",
+        "toTable": "Statuts",
+        "toColumn": "statut_sk",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "66ea7596-29da-5d82-ae3b-449b8c715fdd",
+        "fromTable": "Ventes",
+        "fromColumn": "paiement_sk",
+        "toTable": "Paiements",
+        "toColumn": "paiement_sk",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "Serveur",
+        "kind": "m",
+        "expression": "\"localhost:5432\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      },
+      {
+        "name": "Base",
+        "kind": "m",
+        "expression": "\"olist_bi\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Mode\", \"Serveur\", \"Base\", \"Dossier\", \"Dates achat\", \"Dates livraison\", \"Dates estimées\", \"Géographie client\", \"Géographie vendeur\", \"Produits\", \"Vendeurs\", \"Clients\", \"Statuts\", \"Paiements\", \"Ventes\", \"Risques\", \"Source\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

@@ -71,17 +71,31 @@ Les ventes couvrent **98 666 commandes**. Les 775 commandes sans article et les 
 
 ## 4. Analyses SQL et Enseignements Métier *(Page 5 — M3)*
 
-- `[TODO M3]` **Ventes :** Évolution mensuelle du CA, panier moyen (`LAG`), Top 10 catégories et part du CA, sous-totaux `GROUP BY ROLLUP` + 2 phrases d'interprétation par requête.
-- `[TODO M3]` **Livraison :** Délai moyen et taux de retard par État + Top 5 États les plus mal servis + interprétation.
-- `[TODO M3]` **Satisfaction :** Note moyenne à temps vs retard et par tranche de jours (`0`, `1–3`, `4–7`, `>7`) + interprétation.
-- `[TODO M3]` **Vendeurs :** Classement `RANK()` par État et liste des vendeurs critiques (`>= 20` commandes et note `< 3`) + interprétation.
+Les neuf requêtes figurent dans [analyse.sql](../02_sql/analyse.sql). Référence : 112 650 articles, 98 666 commandes, 13 591 643,70 R$ de CA hors port et 137,75 R$ de panier moyen.
+
+| Analyse | Résultat et enseignement |
+| --- | --- |
+| 1.1 CA mensuel et LAG | Novembre 2017 atteint 1 010 271,37 R$ (+52,10 % sur octobre). Septembre 2018 est incomplet (1 commande) : ne pas interpréter la chute finale comme une tendance. |
+| 1.2 Top 10 catégories | Santé/beauté arrive première avec 1 258 681,34 R$ (9,26 %), devant montres/cadeaux (8,87 %). La contribution est répartie : éviter de dépendre d'une seule catégorie. |
+| 1.3 ROLLUP | Le total global restitue 13 591 643,70 R$ sans double compte. Les sous-totaux État permettent d'identifier les marchés à approfondir par catégorie. |
+| 2.1 Délai et retard | Globalement, 6 535 des 96 476 commandes évaluables sont en retard (6,77 %), délai moyen 12,50 jours. Comparer chaque État sur son propre dénominateur, pas sur une moyenne de taux. |
+| 2.2 Cinq États mal servis | AL 21,41 %, MA 17,43 %, SE 15,22 %, PI 13,87 %, CE 13,76 %. AL est prioritaire pour le taux, CE mérite aussi attention (176 retards). |
+| 3.1 Satisfaction | Avis moyens : 4,29/5 à temps contre 2,27/5 en retard. Cette association de 2,02 points ne prouve pas à elle seule un lien causal. |
+| 3.2 Tranches de retard | Notes : 4,29 (0), 3,29 (1–3), 2,10 (4–7), 1,70 (>7 jours). Prioriser les retards les plus longs et informer les clients en amont. |
+| 4.1 RANK vendeurs | En Bahia, le vendeur 53243585… est premier avec 222 776,05 R$ et 358 commandes. Comparer les vendeurs au sein de chaque État ; conserver les ex æquo. |
+| 4.2 Surveillance | Sept vendeurs cumulent au moins 20 commandes et une note moyenne <3 ; 2eb702… a 202 commandes et 2,70/5. Un avis de commande multi-vendeurs ne permet pas d’attribuer seul la responsabilité. |
 
 ---
 
 ## 5. Tableau de Bord Power BI et Recommandations Chiffrées *(Page 6 — M3)*
 
-- `[TODO M3]` Captures annotées des pages **« Direction »** et **« Opérations »** (`../03_dashboard/screenshots/`).
-- `[TODO M3]` **Trois recommandations chiffrées** pour la direction (action concrète, cible, impact estimé).
+Le [projet Power BI](../03_dashboard/Olist.pbip) comprend Direction, Opérations, Clients à risque et une page complémentaire Ventes & vendeurs. Les KPI comptent les commandes distinctes et excluent les valeurs manquantes des moyennes et taux.
+
+1. **Alagoas** : 85/397 retards (21,41 %), délai moyen 24,50 jours. Examiner les transporteurs/routes et viser <15 %, soit au plus 59 retards sur un volume comparable (au moins 26 retards évités).
+2. **Retards >7 jours** : 2 782 avis, note moyenne 1,70/5. Déclencher des alertes et contacter les clients ; objectif de réduction de 20 % du nombre de commandes dans cette tranche à volume comparable.
+3. **Vendeurs critiques** : accompagner les sept vendeurs ; exemple 2eb702… (202 commandes, 2,70/5). Audit qualité/logistique et cible ≥3/5 avant sortie du suivi, avec contrôle du volume.
+
+Ces cibles sont proposées, non des gains déjà observés. Ajouter les [captures natives haute résolution](../03_dashboard/screenshots/) après actualisation et sauvegarde du PBIX sur Windows.
 
 ---
 

@@ -1,0 +1,43 @@
+{
+  "name": "Olist | Studio analytique",
+  "dataColors": [
+    "#0D9488",
+    "#2672CF",
+    "#7755CF",
+    "#D84B59",
+    "#E59B35",
+    "#2FB5A6",
+    "#64748B",
+    "#A855F7",
+    "#5B91E5",
+    "#F5B65A"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#14213D",
+  "tableAccent": "#0D9488",
+  "good": "#087E64",
+  "neutral": "#E59B35",
+  "bad": "#D84B59",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#14213D",
+      "fontSize": 30
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#14213D",
+      "fontSize": 13
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#52627A",
+      "fontSize": 10
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#14213D",
+      "fontSize": 12
+    }
+  }
+}
