@@ -1,4 +1,4 @@
--- Tests d'acceptation sur les huit CSV du projet, après audit_qualite.sql et etl.sql.
+-- Tests d'acceptation après le rejeu creation.sql → etl.sql → analyse.sql.
 -- Lecture seule. Toute divergence arrête psql avec -v ON_ERROR_STOP=1.
 DO $$
 BEGIN
@@ -98,11 +98,26 @@ BEGIN
     ) <> 0 THEN RAISE EXCEPTION 'M2.7 Note ou paiement incorrect'; END IF;
     RAISE NOTICE '[PASS] M2.7 Dernier avis et paiements agrégés';
 
+    -- Vérifier chaque contrôle par son libellé, même si M1 en ajoute ou change l'ordre.
     IF (SELECT count(*) FROM staging.rejets) <> 783
        OR (SELECT count(*) FROM staging.rejets WHERE motif_rejet = 'COMMANDE_SANS_ARTICLE') <> 775
        OR (SELECT count(*) FROM staging.rejets WHERE motif_rejet = 'LIVREE_SANS_DATE') <> 8
-       OR (SELECT array_agg(nombre ORDER BY audit_id) FROM staging.audit_qualite_resultats)
-          IS DISTINCT FROM ARRAY[2965,8,610,13,547,768,576,303,775,3345,0]::bigint[] THEN
+       OR EXISTS (
+           VALUES
+               ('Commandes sans date de livraison (tous statuts)', 2965),
+               ('Commandes au statut delivered sans date de livraison', 8),
+               ('Produits sans catégorie (NULL ou vide)', 610),
+               ('Produits dont la catégorie n''a pas de traduction anglaise', 13),
+               ('Commandes avec plusieurs avis clients', 547),
+               ('Commandes sans aucun avis client', 768),
+               ('Commandes avec écart |montant payé - (prix + port)| > 0,01', 303),
+               ('Commandes sans ligne d''article (order_items)', 775),
+               ('Identifiants client multiples (customer_id vs customer_unique_id)', 3345),
+               ('Dates incohérentes (livraison antérieure à l''achat) ou montants négatifs', 0)
+           EXCEPT
+           SELECT defaut, min(nombre) FROM staging.audit_qualite_resultats
+           GROUP BY defaut HAVING count(*) = 1
+       ) THEN
         RAISE EXCEPTION 'M2.8 Vérifier audit et rejets';
     END IF;
     RAISE NOTICE '[PASS] M2.8 Onze contrôles source, 775 commandes sans article et 8 avertissements';

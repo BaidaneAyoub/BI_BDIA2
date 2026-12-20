@@ -58,7 +58,7 @@ BI_BDIA2/
 │   ├── creation.sql          # Création des schémas src, staging, dw et des tables
 │   ├── import_src.sql        # Import transactionnel des huit CSV avec psql
 │   ├── audit_qualite.sql     # Requêtes d'audit qualité des données brutes
-│   ├── etl.sql               # Transformation, chargement du DW, rejets et réconciliation
+│   ├── etl.sql               # Import initial, audit, transformation et réconciliation
 │   ├── tests_m2.sql          # Contrôles du chargement sur le jeu Olist complet
 │   └── analyse.sql           # Requêtes analytiques (Ventes, Livraison, Satisfaction, Vendeurs)
 ├── 03_dashboard/             # Fichier Power BI (.pbix) et captures des pages
@@ -83,7 +83,9 @@ Le dépôt contient les scripts SQL et les tests. Chaque membre crée sa propre 
 Télécharger [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) et extraire les CSV dans `data/raw/`, sauf `olist_geolocation_dataset.csv`. Les adresses des clients et des vendeurs suffisent pour la dimension géographique. Conserver les noms d'origine et les fichiers en local.
 
 ### 2. Base PostgreSQL (scripts rejouables dans l'ordre)
-Ouvrir PowerShell à la racine du dépôt. L'import utilise la commande `\copy` de **psql**, à exécuter dans le terminal. Utiliser **une base neuve dédiée** car `creation.sql` supprime et recrée les schémas `src`, `staging` et `dw`, y compris les scores ML. Adapter la version et le port à l'installation locale.
+Ouvrir PowerShell à la racine du dépôt. Les trois scripts s'exécutent dans l'ordre **`creation.sql` → `etl.sql` → `analyse.sql`**. Utiliser **psql** dans le terminal pour les commandes `\ir` et `\copy`. Conserver les fichiers auxiliaires dans `02_sql/` et les huit CSV dans `data/raw/`.
+
+Utiliser **une base neuve dédiée** car `creation.sql` supprime et recrée les schémas `src`, `staging` et `dw`, y compris les scores ML. Adapter la version et le port à l'installation locale.
 
 ```powershell
 $env:Path = "C:\Program Files\PostgreSQL\18\bin;$env:Path"
@@ -92,7 +94,10 @@ $env:PGHOST = 'localhost'
 $env:PGPORT = '5432'
 createdb -U postgres -E UTF8 -T template0 olist_bi
 if ($LASTEXITCODE -eq 0) {
-    psql -X -v ON_ERROR_STOP=1 -U postgres -d olist_bi -f 02_sql/creation.sql -f 02_sql/import_src.sql -f 02_sql/audit_qualite.sql -f 02_sql/etl.sql -f 02_sql/tests_m2.sql
+    psql -X -v ON_ERROR_STOP=1 -U postgres -d olist_bi -f 02_sql/creation.sql -f 02_sql/etl.sql -f 02_sql/analyse.sql
+    if ($LASTEXITCODE -eq 0) {
+        psql -X -v ON_ERROR_STOP=1 -U postgres -d olist_bi -f 02_sql/tests_m2.sql
+    }
 }
 ```
 
@@ -102,7 +107,11 @@ Vérifier les huit messages `[PASS] M2` et les totaux de `staging.reconciliation
 | ---: | ---: | ---: | ---: | ---: |
 | 112 650 | 98 666 | 13 591 643,70 R$ | 0 | 0,00 R$ |
 
-Pour rejouer uniquement les transformations, exécuter `etl.sql` puis `tests_m2.sql` sur les sources déjà importées et auditées. L'ETL recharge les tables intermédiaires et les ventes dans une transaction. Il conserve les scores et l'audit. Si les sources changent, rejouer aussi l'import et l'audit, puis recalculer les scores. Les volumes de contrôle correspondent à la version Kaggle du projet.
+**Pour les membres 3 et 4 ayant déjà chargé la base**, aucune réinitialisation n'est nécessaire. Pour rejouer la transformation et les contrôles sur cette base, utiliser `psql -X -v ON_ERROR_STOP=1 -U postgres -d olist_bi -f 02_sql/etl.sql -f 02_sql/tests_m2.sql` en adaptant le nom de la base.
+
+- Si les huit tables de `src` sont vides, `etl.sql` appelle `import_src.sql`. Un CSV manquant ou un volume inattendu annule l'import complet.
+- Si les huit tables contiennent des données, l'ETL les réutilise sans lire les CSV. Si seules certaines tables sont vides, il s'arrête avant de modifier la base.
+- L'ETL exécute `audit_qualite.sql` et recharge les données préparées et les ventes dans une même transaction. Il préserve les scores ML. Pour remplacer volontairement les sources, exécuter `import_src.sql` puis `etl.sql` et recalculer les scores.
 
 `SELECT * FROM staging.reconciliation;` restitue les preuves de chargement. Les écarts attendus sont de **0 article et 0,00 R$**. Pour les indicateurs de livraison, d'avis et de paiement, regrouper par `order_id` avant de calculer les agrégats afin de compter chaque commande une seule fois.
 

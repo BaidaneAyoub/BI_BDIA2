@@ -1,14 +1,34 @@
--- M2 · Chargement complet Olist après import_src.sql et audit_qualite.sql.
--- Les scores ML, les résultats d'audit et les référentiels M1 restent intacts.
-BEGIN ISOLATION LEVEL REPEATABLE READ;
+-- M2 · Exécuter avec psql depuis la racine du dépôt, après creation.sql.
+-- Les chemins de \ir sont relatifs à ce script, ceux de \copy au dossier courant.
+\set ON_ERROR_STOP on
 
-DO $$
-BEGIN
-    IF NOT EXISTS (SELECT FROM src.olist_order_items_dataset)
-       OR NOT EXISTS (SELECT FROM src.olist_orders_dataset) THEN
-        RAISE EXCEPTION 'Charger les CSV dans src avant de lancer etl.sql';
-    END IF;
-END $$;
+-- Import initial uniquement. Ne jamais remplacer des sources déjà présentes.
+SELECT bool_and(vide) AS toutes_vides, bool_or(vide) AS au_moins_une_vide
+FROM (VALUES
+    (NOT EXISTS (SELECT FROM src.olist_orders_dataset)),
+    (NOT EXISTS (SELECT FROM src.olist_order_items_dataset)),
+    (NOT EXISTS (SELECT FROM src.olist_order_payments_dataset)),
+    (NOT EXISTS (SELECT FROM src.olist_order_reviews_dataset)),
+    (NOT EXISTS (SELECT FROM src.olist_customers_dataset)),
+    (NOT EXISTS (SELECT FROM src.olist_sellers_dataset)),
+    (NOT EXISTS (SELECT FROM src.olist_products_dataset)),
+    (NOT EXISTS (SELECT FROM src.product_category_name_translation))
+) AS sources(vide)
+\gset m2_
+
+\if :m2_toutes_vides
+    \ir import_src.sql
+\elif :m2_au_moins_une_vide
+    DO $$
+    BEGIN
+        RAISE EXCEPTION 'Chargement partiel de src. Vérifier les huit tables avant de relancer l''ETL.'
+            USING HINT = 'Pour remplacer toutes les sources par les CSV, lancer explicitement 02_sql/import_src.sql.';
+    END $$;
+\endif
+
+-- L'audit et les ventes décrivent le même instantané. Les scores ML sont conservés.
+BEGIN ISOLATION LEVEL REPEATABLE READ;
+\ir audit_qualite.sql
 
 TRUNCATE staging.stg_orders, staging.stg_order_items, staging.stg_payments_agg,
          staging.stg_reviews_dedup, staging.stg_products_clean,
